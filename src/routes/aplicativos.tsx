@@ -30,7 +30,6 @@ function AppsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Click App"
         title={<>Leve seu negócio para <span className="text-gradient-brand">o próximo nível.</span></>}
         text="Desenvolvemos aplicativos e soluções digitais personalizados, de acordo com a necessidade da sua empresa."
         image={devImg}
@@ -57,7 +56,7 @@ function AppsPage() {
       </section>
       <section id="briefing" className="container-site pb-10">
         <BriefingForm
-          title="Briefing — Click App"
+          title="Contato"
           description="Quanto mais detalhes, melhor será a análise do seu projeto."
           fields={[
             ...CONTACT_FIELDS,

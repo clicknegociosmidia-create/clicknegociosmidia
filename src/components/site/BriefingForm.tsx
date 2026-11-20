@@ -31,7 +31,7 @@ type Props = {
   submitLabel?: string;
 };
 
-export function BriefingForm({ title, description, fields, submitLabel = "Enviar briefing pelo WhatsApp" }: Props) {
+export function BriefingForm({ title, description, fields, submitLabel = "Enviar pelo WhatsApp" }: Props) {
   const [sending, setSending] = useState(false);
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {

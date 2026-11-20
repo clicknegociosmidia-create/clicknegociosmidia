@@ -29,7 +29,6 @@ function LandingPage() {
   return (
     <>
       <PageHero
-        eyebrow="Click Landing"
         title={<>Páginas feitas para <span className="text-gradient-brand">divulgar e vender.</span></>}
         text="Transforme visitantes em oportunidades com landing pages pensadas para campanhas, ofertas e captação de clientes."
         image={devImg}
@@ -47,7 +46,7 @@ function LandingPage() {
       </section>
       <section id="briefing" className="container-site pb-10">
         <BriefingForm
-          title="Briefing — Click Landing"
+          title="Contato"
           description="Conte o objetivo da sua página e o que você quer oferecer."
           fields={[
             ...CONTACT_FIELDS,

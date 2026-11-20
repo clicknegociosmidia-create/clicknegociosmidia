@@ -35,7 +35,6 @@ function VideosPage() {
   return (
     <>
       <PageHero
-        eyebrow="Produção audiovisual"
         title={<>Vídeos que fazem seu negócio <span className="text-gradient-brand">ser visto.</span></>}
         text="Do vídeo promocional ao conteúdo diário das redes sociais: produzimos o que sua empresa precisa para chamar atenção e vender mais."
         image={reelsImg}
@@ -74,7 +73,7 @@ function VideosPage() {
 
       <section id="briefing" className="container-site pb-10">
         <BriefingForm
-          title="Briefing — Vídeos e conteúdo"
+          title="Contato"
           description="Conte um pouco sobre o vídeo que você precisa e receba uma proposta."
           fields={[
             ...CONTACT_FIELDS,

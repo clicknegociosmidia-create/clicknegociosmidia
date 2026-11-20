@@ -56,7 +56,6 @@ function SitesPage() {
             { type: "select", name: "prazo", label: "Prazo desejado", options: ["O quanto antes", "Em até 1 mês", "Em até 3 meses", "Sem pressa"] },
             { type: "textarea", name: "referencias", label: "Referências e observações", placeholder: "Sites que você gosta, cores da marca, detalhes importantes…" },
           ]}
-          submitLabel="Enviar pelo WhatsApp"
         />
       </section>
       <FinalCTA />
