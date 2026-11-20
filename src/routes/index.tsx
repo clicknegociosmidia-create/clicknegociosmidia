@@ -32,10 +32,9 @@ function Index() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden">
+      <section className="surface-dark relative overflow-hidden">
         <img src={heroImg} alt="Câmera filmando um produto em estúdio com notebook exibindo um site" className="absolute inset-0 h-full w-full object-cover" width={1536} height={1024} />
         <div className="absolute inset-0 bg-hero-overlay" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-fade-bottom" />
         <div className="container-site relative flex min-h-[min(calc(100svh-4.5rem),52rem)] items-center py-24">
           <div className="max-w-3xl animate-rise space-y-7">
             <p className="eyebrow">Audiovisual · Marketing · Desenvolvimento</p>
@@ -56,10 +55,10 @@ function Index() {
       </section>
 
       {/* Marquee */}
-      <div className="overflow-hidden border-y border-border bg-card/50 py-5">
+      <div className="overflow-hidden bg-secondary py-5 text-secondary-foreground">
         <div className="flex w-max animate-marquee gap-12">
           {[...MARQUEE, ...MARQUEE].map((m, i) => (
-            <span key={i} className="flex items-center gap-12 font-display text-2xl font-extrabold uppercase text-foreground/70">
+            <span key={i} className="flex items-center gap-12 font-display text-2xl font-extrabold uppercase text-secondary-foreground/85">
               {m} <span className="size-2 rounded-full bg-primary" />
             </span>
           ))}
@@ -78,7 +77,7 @@ function Index() {
 
       {/* Video highlight */}
       <section className="container-site pb-20 md:pb-28">
-        <div className="grid items-center gap-10 overflow-hidden rounded-[2rem] border border-border bg-gradient-card lg:grid-cols-[1fr_0.8fr]">
+        <div className="grid items-center gap-10 overflow-hidden rounded-[2rem] border border-border bg-gradient-card shadow-card lg:grid-cols-[1fr_0.8fr]">
           <div className="space-y-6 p-8 md:p-14">
             <p className="eyebrow">Click Vídeo · nosso carro-chefe</p>
             <h2 className="text-balance font-display text-3xl font-extrabold uppercase leading-[1.02] md:text-5xl">

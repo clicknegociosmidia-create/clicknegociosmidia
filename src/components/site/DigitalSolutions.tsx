@@ -12,7 +12,7 @@ const CARDS = [
 
 export function DigitalSolutions() {
   return (
-    <section className="relative overflow-hidden py-20 md:py-28">
+    <section className="surface-dark relative overflow-hidden py-20 md:py-28">
       <div className="pointer-events-none absolute inset-0 bg-gradient-glow" />
       <div className="container-site relative space-y-14">
         <SectionHeading

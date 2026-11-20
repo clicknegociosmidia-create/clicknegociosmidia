@@ -10,8 +10,8 @@ import { WhatsAppButton } from "./WhatsAppButton";
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
-      <div className="container-site flex h-18 items-center justify-between gap-6 py-3">
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/95 shadow-sm backdrop-blur-xl">
+      <div className="container-site flex h-22 items-center justify-between gap-6 py-3">
         <Logo />
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
           {NAV_LINKS.map((l) => (

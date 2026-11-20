@@ -40,7 +40,7 @@ function ContactPage() {
         <div className="space-y-3">
           <p className="eyebrow">Projetos de sites e aplicativos</p>
           {BRIEFS.map((b) => (
-            <Link key={b.to} to={b.to} hash="briefing" className="group flex items-center justify-between rounded-2xl border border-border px-5 py-4 font-semibold transition-colors hover:border-primary/60 hover:bg-card">
+            <Link key={b.to} to={b.to} hash="briefing" className="group flex items-center justify-between rounded-2xl border border-border px-5 py-4 font-semibold transition-colors hover:border-primary/60 hover:bg-muted">
               <span className="flex items-center gap-3"><b.icon className="size-5 text-primary" /> {b.label}</span>
               <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-1" />
             </Link>

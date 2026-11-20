@@ -4,7 +4,7 @@ import { WhatsAppButton } from "./WhatsAppButton";
 export function FinalCTA() {
   return (
     <section className="container-site py-20 md:py-28">
-      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-brand px-6 py-16 text-center md:px-16 md:py-24">
+      <div className="surface-dark relative overflow-hidden rounded-[2rem] bg-gradient-brand px-6 py-16 text-center md:px-16 md:py-24">
         <div className="absolute -left-20 -top-20 size-72 rounded-full bg-foreground/10 blur-3xl" />
         <div className="relative mx-auto max-w-3xl space-y-6">
           <h2 className="text-balance font-display text-4xl font-extrabold uppercase leading-[0.98] md:text-6xl">

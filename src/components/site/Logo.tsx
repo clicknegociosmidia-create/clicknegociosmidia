@@ -1,18 +1,17 @@
 import { Link } from "@tanstack/react-router";
-import { MousePointerClick } from "lucide-react";
+import logo from "@/assets/logo-click-negocios-midia.png.asset.json";
+import { cn } from "@/lib/utils";
 
-export function Logo() {
+export function Logo({ size = "md" }: { size?: "md" | "lg" }) {
   return (
-    <Link to="/" className="group flex items-center gap-2.5" aria-label="Click Negócios Mídia — início">
-      <span className="grid size-9 place-items-center rounded-xl bg-gradient-brand text-foreground shadow-glow transition-transform group-hover:rotate-[-8deg]">
-        <MousePointerClick className="size-5" />
-      </span>
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-xl font-extrabold tracking-tight">click</span>
-        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
-          negócios mídia
-        </span>
-      </span>
+    <Link to="/" className="shrink-0" aria-label="Click Negócios Mídia — início">
+      <img
+        src={logo.url}
+        alt="Click Negócios Mídia"
+        width={738}
+        height={528}
+        className={cn("w-auto transition-transform hover:scale-105", size === "md" ? "h-16" : "h-24")}
+      />
     </Link>
   );
 }

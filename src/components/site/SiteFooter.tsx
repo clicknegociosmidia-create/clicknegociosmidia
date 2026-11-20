@@ -4,10 +4,10 @@ import { Logo } from "./Logo";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-card/40">
+    <footer className="border-t border-border bg-muted">
       <div className="container-site grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-sm space-y-4">
-          <Logo />
+          <Logo size="lg" />
           <p className="text-sm leading-relaxed text-muted-foreground">
             Produção audiovisual, marketing digital e desenvolvimento de soluções digitais para negócios.
           </p>

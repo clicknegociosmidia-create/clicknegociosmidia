@@ -20,7 +20,7 @@ export function ServicesGrid() {
         const Icon = ICONS[s.key];
         const main = s.key === "video";
         return (
-          <Link key={s.key} to={s.to} className="group relative flex min-h-56 flex-col justify-between gap-6 bg-background p-6 transition-colors hover:bg-card">
+          <Link key={s.key} to={s.to} className="group relative flex min-h-56 flex-col justify-between gap-6 bg-background p-6 transition-colors hover:bg-muted">
             <div className="flex items-start justify-between">
               <span className={main ? "grid size-12 place-items-center rounded-2xl bg-gradient-orange text-primary-foreground" : s.group === "digital" ? "grid size-12 place-items-center rounded-2xl bg-secondary text-secondary-foreground" : "grid size-12 place-items-center rounded-2xl bg-accent text-accent-foreground"}>
                 <Icon className="size-6" />

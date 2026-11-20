@@ -64,63 +64,90 @@
   --color-whatsapp-foreground: var(--whatsapp-foreground);
 }
 
+/* Brand colors sampled from the Click Negócios Mídia logo:
+ * indigo hands (#462695 / #301D77), orange-amber play button (#F07206 / #F79C1C). */
 :root {
   --radius: 0.875rem;
 
-  --brand-purple: oklch(0.56 0.24 300);
-  --brand-purple-deep: oklch(0.3 0.13 298);
-  --brand-orange: oklch(0.73 0.19 52);
-  --brand-orange-hot: oklch(0.67 0.22 40);
+  --brand-purple: oklch(0.38 0.18 287);
+  --brand-purple-bright: oklch(0.5 0.2 290);
+  --brand-deep: oklch(0.31 0.15 283);
+  --brand-orange: oklch(0.68 0.19 48);
+  --brand-amber: oklch(0.78 0.16 68);
 
-  --background: oklch(0.155 0.045 296);
-  --foreground: oklch(0.97 0.012 300);
-  --card: oklch(0.205 0.06 296);
-  --card-foreground: oklch(0.97 0.012 300);
-  --popover: oklch(0.2 0.055 296);
-  --popover-foreground: oklch(0.97 0.012 300);
+  --background: oklch(0.99 0.004 290);
+  --foreground: oklch(0.27 0.13 283);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.27 0.13 283);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.27 0.13 283);
   --primary: var(--brand-orange);
-  --primary-foreground: oklch(0.17 0.05 296);
+  --primary-foreground: oklch(1 0 0);
   --secondary: var(--brand-purple);
-  --secondary-foreground: oklch(0.98 0.01 300);
-  --muted: oklch(0.24 0.055 296);
-  --muted-foreground: oklch(0.76 0.035 300);
-  --accent: oklch(0.29 0.09 298);
-  --accent-foreground: oklch(0.97 0.012 300);
-  --destructive: oklch(0.65 0.22 25);
-  --destructive-foreground: oklch(0.98 0.01 300);
-  --border: oklch(1 0 0 / 11%);
-  --input: oklch(1 0 0 / 16%);
+  --secondary-foreground: oklch(0.99 0.004 290);
+  --muted: oklch(0.96 0.015 290);
+  --muted-foreground: oklch(0.47 0.07 285);
+  --accent: oklch(0.94 0.03 290);
+  --accent-foreground: var(--brand-deep);
+  --destructive: oklch(0.58 0.22 25);
+  --destructive-foreground: oklch(0.99 0.004 290);
+  --border: oklch(0.31 0.15 283 / 12%);
+  --input: oklch(0.31 0.15 283 / 18%);
   --ring: var(--brand-orange);
   --chart-1: var(--brand-orange);
   --chart-2: var(--brand-purple);
-  --chart-3: oklch(0.8 0.12 80);
-  --chart-4: oklch(0.7 0.15 320);
-  --chart-5: oklch(0.6 0.18 280);
-  --sidebar: oklch(0.18 0.05 296);
-  --sidebar-foreground: oklch(0.97 0.012 300);
+  --chart-3: var(--brand-amber);
+  --chart-4: var(--brand-purple-bright);
+  --chart-5: var(--brand-deep);
+  --sidebar: oklch(0.97 0.01 290);
+  --sidebar-foreground: oklch(0.27 0.13 283);
   --sidebar-primary: var(--brand-orange);
-  --sidebar-primary-foreground: oklch(0.17 0.05 296);
-  --sidebar-accent: oklch(0.26 0.07 298);
-  --sidebar-accent-foreground: oklch(0.97 0.012 300);
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.94 0.03 290);
+  --sidebar-accent-foreground: var(--brand-deep);
+  --sidebar-border: oklch(0.31 0.15 283 / 12%);
   --sidebar-ring: var(--brand-orange);
 
-  --paper: oklch(0.965 0.018 75);
-  --paper-foreground: oklch(0.2 0.06 296);
-  --paper-muted: oklch(0.45 0.05 296);
-  --paper-border: oklch(0.2 0.06 296 / 14%);
+  --eyebrow: oklch(0.62 0.19 45);
+
+  --paper: oklch(0.955 0.025 290);
+  --paper-foreground: var(--brand-deep);
+  --paper-muted: oklch(0.45 0.08 285);
+  --paper-border: oklch(0.31 0.15 283 / 14%);
 
   --whatsapp: oklch(0.72 0.17 150);
   --whatsapp-foreground: oklch(0.18 0.04 160);
 
-  --gradient-brand: linear-gradient(120deg, var(--brand-purple) 0%, var(--brand-orange-hot) 60%, var(--brand-orange) 100%);
-  --gradient-orange: linear-gradient(135deg, var(--brand-orange) 0%, var(--brand-orange-hot) 100%);
-  --gradient-hero-overlay: linear-gradient(90deg, oklch(0.155 0.045 296 / 96%) 0%, oklch(0.155 0.045 296 / 70%) 45%, oklch(0.155 0.045 296 / 10%) 100%);
-  --gradient-fade-bottom: linear-gradient(180deg, transparent 0%, oklch(0.155 0.045 296) 100%);
-  --gradient-card: linear-gradient(160deg, oklch(0.25 0.08 298) 0%, oklch(0.19 0.055 296) 100%);
-  --gradient-glow: radial-gradient(60% 60% at 50% 0%, oklch(0.56 0.24 300 / 35%) 0%, transparent 70%);
-  --shadow-glow: 0 18px 50px -18px oklch(0.73 0.19 52 / 55%);
-  --shadow-card: 0 24px 60px -30px oklch(0.05 0.05 296 / 80%);
+  --gradient-brand: linear-gradient(120deg, var(--brand-purple) 0%, var(--brand-purple-bright) 35%, var(--brand-orange) 75%, var(--brand-amber) 100%);
+  --gradient-text: var(--gradient-brand);
+  --gradient-orange: linear-gradient(135deg, oklch(0.74 0.17 62) 0%, oklch(0.64 0.2 42) 100%);
+  --gradient-hero-overlay: linear-gradient(90deg, oklch(0.2 0.1 283 / 96%) 0%, oklch(0.2 0.1 283 / 75%) 45%, oklch(0.2 0.1 283 / 15%) 100%);
+  --gradient-card: linear-gradient(160deg, oklch(1 0 0) 0%, oklch(0.965 0.02 290) 100%);
+  --gradient-glow: radial-gradient(60% 60% at 50% 0%, oklch(0.5 0.2 290 / 45%) 0%, transparent 70%);
+  --shadow-glow: 0 18px 44px -18px oklch(0.68 0.19 48 / 60%);
+  --shadow-card: 0 24px 60px -32px oklch(0.31 0.15 283 / 35%);
+}
+
+/* Deep-indigo surface (logo hands) for heroes and highlight sections. */
+.surface-dark {
+  --background: oklch(0.2 0.1 283);
+  --foreground: oklch(0.98 0.01 290);
+  --card: oklch(0.26 0.12 284);
+  --card-foreground: oklch(0.98 0.01 290);
+  --popover: oklch(0.24 0.11 284);
+  --popover-foreground: oklch(0.98 0.01 290);
+  --muted: oklch(0.27 0.11 284);
+  --muted-foreground: oklch(0.82 0.04 290);
+  --accent: oklch(0.32 0.13 285);
+  --accent-foreground: oklch(0.98 0.01 290);
+  --border: oklch(1 0 0 / 13%);
+  --input: oklch(1 0 0 / 18%);
+  --eyebrow: var(--brand-amber);
+  --gradient-text: linear-gradient(120deg, oklch(0.78 0.13 295) 0%, oklch(0.74 0.17 55) 55%, var(--brand-amber) 100%);
+  --gradient-card: linear-gradient(160deg, oklch(0.3 0.14 286) 0%, oklch(0.23 0.11 284) 100%);
+  --shadow-card: 0 24px 60px -30px oklch(0.08 0.06 283 / 80%);
+  background-color: var(--background);
+  color: var(--foreground);
 }
 
 @layer base {
@@ -157,11 +184,8 @@
 @utility bg-hero-overlay {
   background-image: var(--gradient-hero-overlay);
 }
-@utility bg-fade-bottom {
-  background-image: var(--gradient-fade-bottom);
-}
 @utility text-gradient-brand {
-  background-image: var(--gradient-brand);
+  background-image: var(--gradient-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -187,7 +211,7 @@
   font-weight: 800;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--brand-orange);
+  color: var(--eyebrow);
 }
 
 @keyframes rise-in {
