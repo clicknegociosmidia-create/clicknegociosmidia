@@ -32,3 +32,4 @@ use the editor.
 ## Project rules
 - Site content/config (WhatsApp number, services, nav) lives in `src/lib/site.ts`; portfolio entries in `src/lib/portfolio.ts` — edit data there, not in components, so every page stays consistent.
 - Briefing forms are config-driven via `BriefingForm` and deliver by opening WhatsApp with a message built in `src/lib/briefing.ts`; no backend stores them.
+- Every client dependency imported by the app is listed in `optimizeDeps.include` in `vite.config.ts`; a mid-session re-optimization leaves the preview with duplicate React and blanks the screen.
