@@ -29,7 +29,6 @@ function SitesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Click Site"
         title={<>Seu espaço próprio <span className="text-gradient-brand">na internet.</span></>}
         text="Apresente sua empresa com profissionalismo em um site institucional responsivo, que funciona bem no celular, no tablet e no computador."
         image={devImg}
@@ -47,7 +46,7 @@ function SitesPage() {
       </section>
       <section id="briefing" className="container-site pb-10">
         <BriefingForm
-          title="Briefing — Click Site"
+          title="Contato"
           description="Responda algumas perguntas para prepararmos sua proposta de site institucional."
           fields={[
             ...CONTACT_FIELDS,
@@ -57,6 +56,7 @@ function SitesPage() {
             { type: "select", name: "prazo", label: "Prazo desejado", options: ["O quanto antes", "Em até 1 mês", "Em até 3 meses", "Sem pressa"] },
             { type: "textarea", name: "referencias", label: "Referências e observações", placeholder: "Sites que você gosta, cores da marca, detalhes importantes…" },
           ]}
+          submitLabel="Enviar pelo WhatsApp"
         />
       </section>
       <FinalCTA />

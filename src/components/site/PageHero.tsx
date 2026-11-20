@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 type Props = {
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
   text: ReactNode;
   image: string;
@@ -16,7 +16,7 @@ export function PageHero({ eyebrow, title, text, image, imageAlt, actions }: Pro
       <div className="absolute inset-0 bg-hero-overlay" />
       <div className="container-site relative py-24 md:py-32">
         <div className="max-w-2xl animate-rise space-y-6">
-          <p className="eyebrow">{eyebrow}</p>
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
           <h1 className="text-balance font-display text-4xl font-extrabold uppercase leading-[0.98] md:text-6xl">{title}</h1>
           <p className="text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl">{text}</p>
           {actions && <div className="flex flex-wrap gap-3 pt-2">{actions}</div>}
