@@ -1,0 +1,57 @@
+export const WHATSAPP_NUMBER = "5511920050061";
+export const WHATSAPP_DISPLAY = "(11) 92005-0061";
+export const BRAND = "Click Negócios Mídia";
+
+export function whatsappLink(message: string): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+export const WA_MESSAGES = {
+  geral: "Olá, Click Negócios Mídia! Quero conversar sobre soluções para o meu negócio.",
+  video: "Olá, Click! Quero um orçamento de vídeo promocional para minha empresa.",
+  reels: "Olá, Click! Quero vídeos verticais (Reels) para as redes sociais da minha empresa.",
+  ads: "Olá, Click! Quero criativos para campanhas de anúncios.",
+  ugc: "Olá, Click! Tenho interesse em roteiros e vídeos no estilo UGC.",
+  social: "Olá, Click! Quero planejamento e criação de conteúdo para redes sociais.",
+  site: "Olá, Click! Quero solicitar um site institucional para minha empresa.",
+  landing: "Olá, Click! Quero criar minha landing page.",
+  app: "Olá, Click! Quero desenvolver um aplicativo para o meu negócio.",
+} as const;
+
+export type ServiceKey =
+  | "video"
+  | "reels"
+  | "ads"
+  | "ugc"
+  | "social"
+  | "site"
+  | "landing"
+  | "app";
+
+export type Service = {
+  key: ServiceKey;
+  name: string;
+  short: string;
+  group: "audiovisual" | "digital";
+  to: "/videos" | "/sites" | "/landing-pages" | "/aplicativos";
+};
+
+export const SERVICES: Service[] = [
+  { key: "video", name: "Click Vídeo", short: "Vídeos promocionais, institucionais, comerciais e demonstrativos.", group: "audiovisual", to: "/videos" },
+  { key: "reels", name: "Click Reels", short: "Vídeos verticais criados para as redes sociais.", group: "audiovisual", to: "/videos" },
+  { key: "ads", name: "Click Ads", short: "Criativos para campanhas publicitárias.", group: "audiovisual", to: "/videos" },
+  { key: "ugc", name: "Click UGC", short: "Roteiros e vídeos no estilo User Generated Content.", group: "audiovisual", to: "/videos" },
+  { key: "social", name: "Click Social", short: "Planejamento e criação de conteúdos para redes sociais.", group: "audiovisual", to: "/videos" },
+  { key: "site", name: "Click Site", short: "Sites institucionais responsivos.", group: "digital", to: "/sites" },
+  { key: "landing", name: "Click Landing", short: "Landing pages e páginas de vendas.", group: "digital", to: "/landing-pages" },
+  { key: "app", name: "Click App", short: "Aplicativos e soluções digitais personalizados.", group: "digital", to: "/aplicativos" },
+];
+
+export const NAV_LINKS = [
+  { to: "/videos", label: "Vídeos" },
+  { to: "/sites", label: "Sites" },
+  { to: "/landing-pages", label: "Landing Pages" },
+  { to: "/aplicativos", label: "Aplicativos" },
+  { to: "/portfolio", label: "Portfólio" },
+  { to: "/contato", label: "Contato" },
+] as const;

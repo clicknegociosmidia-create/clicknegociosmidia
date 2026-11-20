@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AplicativosRouteImport } from './routes/aplicativos'
+import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as LandingPagesRouteImport } from './routes/landing-pages'
+import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as SitesRouteImport } from './routes/sites'
+import { Route as VideosRouteImport } from './routes/videos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AplicativosRoute = AplicativosRouteImport.update({
+  id: '/aplicativos',
+  path: '/aplicativos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LandingPagesRoute = LandingPagesRouteImport.update({
+  id: '/landing-pages',
+  path: '/landing-pages',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioRoute = PortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitesRoute = SitesRouteImport.update({
+  id: '/sites',
+  path: '/sites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideosRoute = VideosRouteImport.update({
+  id: '/videos',
+  path: '/videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aplicativos': typeof AplicativosRoute
+  '/contato': typeof ContatoRoute
+  '/landing-pages': typeof LandingPagesRoute
+  '/portfolio': typeof PortfolioRoute
+  '/sites': typeof SitesRoute
+  '/videos': typeof VideosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aplicativos': typeof AplicativosRoute
+  '/contato': typeof ContatoRoute
+  '/landing-pages': typeof LandingPagesRoute
+  '/portfolio': typeof PortfolioRoute
+  '/sites': typeof SitesRoute
+  '/videos': typeof VideosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aplicativos': typeof AplicativosRoute
+  '/contato': typeof ContatoRoute
+  '/landing-pages': typeof LandingPagesRoute
+  '/portfolio': typeof PortfolioRoute
+  '/sites': typeof SitesRoute
+  '/videos': typeof VideosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/aplicativos'
+    | '/contato'
+    | '/landing-pages'
+    | '/portfolio'
+    | '/sites'
+    | '/videos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/aplicativos'
+    | '/contato'
+    | '/landing-pages'
+    | '/portfolio'
+    | '/sites'
+    | '/videos'
+  id:
+    | '__root__'
+    | '/'
+    | '/aplicativos'
+    | '/contato'
+    | '/landing-pages'
+    | '/portfolio'
+    | '/sites'
+    | '/videos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AplicativosRoute: typeof AplicativosRoute
+  ContatoRoute: typeof ContatoRoute
+  LandingPagesRoute: typeof LandingPagesRoute
+  PortfolioRoute: typeof PortfolioRoute
+  SitesRoute: typeof SitesRoute
+  VideosRoute: typeof VideosRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aplicativos': {
+      id: '/aplicativos'
+      path: '/aplicativos'
+      fullPath: '/aplicativos'
+      preLoaderRoute: typeof AplicativosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/landing-pages': {
+      id: '/landing-pages'
+      path: '/landing-pages'
+      fullPath: '/landing-pages'
+      preLoaderRoute: typeof LandingPagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio': {
+      id: '/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sites': {
+      id: '/sites'
+      path: '/sites'
+      fullPath: '/sites'
+      preLoaderRoute: typeof SitesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/videos': {
+      id: '/videos'
+      path: '/videos'
+      fullPath: '/videos'
+      preLoaderRoute: typeof VideosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AplicativosRoute: AplicativosRoute,
+  ContatoRoute: ContatoRoute,
+  LandingPagesRoute: LandingPagesRoute,
+  PortfolioRoute: PortfolioRoute,
+  SitesRoute: SitesRoute,
+  VideosRoute: VideosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

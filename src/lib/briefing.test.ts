@@ -1,0 +1,41 @@
+import { describe, expect, it } from "vitest";
+import { buildBriefingMessage } from "./briefing";
+import { whatsappLink, WHATSAPP_NUMBER } from "./site";
+import { filterPortfolio, PORTFOLIO_ITEMS } from "./portfolio";
+
+describe("WhatsApp da Click", () => {
+  it("abre o número (11) 92005-0061 com a mensagem codificada", () => {
+    expect(WHATSAPP_NUMBER).toBe("5511920050061");
+    expect(whatsappLink("Olá, Click!")).toBe(
+      "https://wa.me/5511920050061?text=Ol%C3%A1%2C%20Click!",
+    );
+  });
+});
+
+describe("Briefing", () => {
+  it("inclui o título e as respostas preenchidas, pulando as vazias", () => {
+    const msg = buildBriefingMessage("Briefing — Click Site", [
+      { label: "Nome", value: "Ana" },
+      { label: "Site atual", value: "  " },
+      { label: "Páginas", value: ["Portfólio", "Contato"] },
+    ]);
+    expect(msg).toContain("*Briefing — Click Site*");
+    expect(msg).toContain("*Nome:* Ana");
+    expect(msg).toContain("*Páginas:* Portfólio, Contato");
+    expect(msg).not.toContain("Site atual");
+  });
+});
+
+describe("Portfólio", () => {
+  it("não traz trabalhos inventados", () => {
+    expect(PORTFOLIO_ITEMS).toHaveLength(0);
+  });
+  it("filtra por categoria", () => {
+    const items = [
+      { id: "1", title: "A", category: "sites" as const },
+      { id: "2", title: "B", category: "apps" as const },
+    ];
+    expect(filterPortfolio(items, "apps").map((i) => i.id)).toEqual(["2"]);
+    expect(filterPortfolio(items, "todos")).toHaveLength(2);
+  });
+});

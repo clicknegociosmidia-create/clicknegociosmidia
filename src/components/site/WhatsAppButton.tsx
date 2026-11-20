@@ -1,0 +1,24 @@
+import { MessageCircle } from "lucide-react";
+import type { ReactNode } from "react";
+import { Button, type ButtonProps } from "@/components/ui/button";
+import { whatsappLink } from "@/lib/site";
+
+type Props = {
+  message: string;
+  children: ReactNode;
+  variant?: ButtonProps["variant"];
+  size?: ButtonProps["size"];
+  className?: string;
+  icon?: boolean;
+};
+
+export function WhatsAppButton({ message, children, variant = "hero", size = "lg", className, icon = true }: Props) {
+  return (
+    <Button asChild variant={variant} size={size} className={className}>
+      <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer">
+        {icon && <MessageCircle />}
+        {children}
+      </a>
+    </Button>
+  );
+}
