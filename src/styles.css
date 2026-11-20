@@ -143,7 +143,7 @@
   --border: oklch(1 0 0 / 13%);
   --input: oklch(1 0 0 / 18%);
   --eyebrow: var(--brand-amber);
-  --heading: oklch(0.76 0.09 30); /* tom salmão/pêssego escolhido pelo cliente (#E0957F) */
+  --heading: oklch(0.87 0.12 42); /* salmão/pêssego clareado para dar mais destaque sobre o índigo */
   --gradient-text: linear-gradient(120deg, oklch(0.78 0.13 295) 0%, oklch(0.74 0.17 55) 55%, var(--brand-amber) 100%);
   --gradient-card: linear-gradient(160deg, oklch(0.3 0.14 286) 0%, oklch(0.23 0.11 284) 100%);
   --shadow-card: 0 24px 60px -30px oklch(0.08 0.06 283 / 80%);
