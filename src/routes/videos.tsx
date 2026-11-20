@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Clapperboard, Megaphone, Smartphone, Sparkles, Users } from "lucide-react";
 import reelsImg from "@/assets/reels-filming.jpg";
 import { BriefingForm, CONTACT_FIELDS } from "@/components/site/BriefingForm";
+import { ClickExpressOffer } from "@/components/site/ClickExpressOffer";
 import { FinalCTA } from "@/components/site/FinalCTA";
 import { PageHero } from "@/components/site/PageHero";
 import { ProcessSteps } from "@/components/site/ProcessSteps";
@@ -42,7 +43,9 @@ function VideosPage() {
         actions={<WhatsAppButton message={WA_MESSAGES.video} size="xl">Pedir orçamento de vídeo</WhatsAppButton>}
       />
 
-      <section className="container-site space-y-12 py-20 md:py-28">
+      <ClickExpressOffer />
+
+      <section className="container-site space-y-12 pb-20 md:pb-28">
         <SectionHeading eyebrow="Serviços de vídeo e conteúdo" title="Escolha por onde começar." />
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s) => (
