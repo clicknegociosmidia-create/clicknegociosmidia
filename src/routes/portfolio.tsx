@@ -67,9 +67,9 @@ function PortfolioPage() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((item) => (
               <article key={item.id} className="group overflow-hidden rounded-[1.5rem] border border-border bg-card">
-                <div className="relative aspect-[4/3] bg-muted">
+                <div className={cn("relative bg-muted", item.video?.endsWith(".mp4") ? "aspect-[4/5]" : "aspect-[4/3]")}>
                   {item.video?.endsWith(".mp4") ? (
-                    <video src={item.video} poster={item.image} controls playsInline preload="metadata" className="h-full w-full object-cover" />
+                    <video src={item.video} poster={item.image} controls playsInline preload="metadata" className="h-full w-full object-contain" />
                   ) : (
                     <>
                       {item.image && <img src={item.image} alt={item.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />}

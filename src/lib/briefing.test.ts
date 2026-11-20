@@ -27,8 +27,12 @@ describe("Briefing", () => {
 });
 
 describe("Portfólio", () => {
-  it("não traz trabalhos inventados", () => {
-    expect(PORTFOLIO_ITEMS).toHaveLength(0);
+  it("só traz os projetos reais já entregues, cada um com arquivo próprio", () => {
+    expect(PORTFOLIO_ITEMS.map((i) => i.id)).toEqual(["modelo-video-promocional", "modelo-ugc"]);
+    for (const item of PORTFOLIO_ITEMS) {
+      expect(item.image).toMatch(/\.(jpe?g|png|webp)$/i);
+      expect(item.video).toMatch(/\.mp4$/i);
+    }
   });
   it("filtra por categoria", () => {
     const items = [

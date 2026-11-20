@@ -34,18 +34,18 @@ export type PortfolioItem = {
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
     id: "modelo-video-promocional",
-    title: "Modelo de vídeo promocional",
+    title: "Vídeo promocional de até 15 segundos",
     category: "videos",
     description:
-      "Exemplo de vídeo promocional de até 15 segundos para divulgar seu produto, loja ou serviço nas redes sociais.",
+      "Exemplo de vídeo vertical para divulgar produto, loja ou serviço nas redes sociais.",
     image: modeloPromocionalPoster.url,
     video: modeloPromocionalVideo.url,
   },
   {
     id: "modelo-ugc",
-    title: "Modelo de vídeo UGC",
+    title: "Reels no estilo UGC",
     category: "reels-ugc",
-    description: "Exemplo de vídeo no estilo UGC para divulgar produtos e serviços nas redes sociais.",
+    description: "Exemplo de vídeo UGC: produto ou serviço apresentado do jeito que o cliente fala dele.",
     image: modeloUgcPoster.url,
     video: modeloUgcVideo.url,
   },
