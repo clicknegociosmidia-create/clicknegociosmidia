@@ -1,5 +1,7 @@
 import modeloUgcPoster from "@/assets/modelo-ugc-poster.jpg.asset.json";
 import modeloUgcVideo from "@/assets/modelo-ugc.mp4.asset.json";
+import modeloPromocionalPoster from "@/assets/modelo-video-promocional-poster.jpg.asset.json";
+import modeloPromocionalVideo from "@/assets/modelo-video-promocional.mp4.asset.json";
 
 export type PortfolioCategory = "videos" | "reels-ugc" | "sites" | "landing" | "apps";
 
@@ -30,6 +32,15 @@ export type PortfolioItem = {
  * Never add invented clients or works.
  */
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
+  {
+    id: "modelo-video-promocional",
+    title: "Modelo de vídeo promocional",
+    category: "videos",
+    description:
+      "Exemplo de vídeo promocional de até 15 segundos para divulgar seu produto, loja ou serviço nas redes sociais.",
+    image: modeloPromocionalPoster.url,
+    video: modeloPromocionalVideo.url,
+  },
   {
     id: "modelo-ugc",
     title: "Modelo de vídeo UGC",
