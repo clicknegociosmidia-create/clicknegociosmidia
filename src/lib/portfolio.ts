@@ -1,3 +1,6 @@
+import modeloUgcPoster from "@/assets/modelo-ugc-poster.jpg.asset.json";
+import modeloUgcVideo from "@/assets/modelo-ugc.mp4.asset.json";
+
 export type PortfolioCategory = "videos" | "reels-ugc" | "sites" | "landing" | "apps";
 
 export const PORTFOLIO_FILTERS: { key: PortfolioCategory | "todos"; label: string }[] = [
@@ -26,7 +29,16 @@ export type PortfolioItem = {
  * Real projects only. Add each delivered project here with its image, video or link.
  * Never add invented clients or works.
  */
-export const PORTFOLIO_ITEMS: PortfolioItem[] = [];
+export const PORTFOLIO_ITEMS: PortfolioItem[] = [
+  {
+    id: "modelo-ugc",
+    title: "Modelo de vídeo UGC",
+    category: "reels-ugc",
+    description: "Exemplo de vídeo no estilo UGC para divulgar produtos e serviços nas redes sociais.",
+    image: modeloUgcPoster.url,
+    video: modeloUgcVideo.url,
+  },
+];
 
 export function filterPortfolio(
   items: PortfolioItem[],

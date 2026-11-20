@@ -68,11 +68,17 @@ function PortfolioPage() {
             {items.map((item) => (
               <article key={item.id} className="group overflow-hidden rounded-[1.5rem] border border-border bg-card">
                 <div className="relative aspect-[4/3] bg-muted">
-                  {item.image && <img src={item.image} alt={item.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />}
-                  {item.video && (
-                    <a href={item.video} target="_blank" rel="noopener noreferrer" aria-label={`Assistir ${item.title}`} className="absolute inset-0 grid place-items-center">
-                      <span className="grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-glow"><Play className="size-6" /></span>
-                    </a>
+                  {item.video?.endsWith(".mp4") ? (
+                    <video src={item.video} poster={item.image} controls playsInline preload="metadata" className="h-full w-full object-cover" />
+                  ) : (
+                    <>
+                      {item.image && <img src={item.image} alt={item.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />}
+                      {item.video && (
+                        <a href={item.video} target="_blank" rel="noopener noreferrer" aria-label={`Assistir ${item.title}`} className="absolute inset-0 grid place-items-center">
+                          <span className="grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-glow"><Play className="size-6" /></span>
+                        </a>
+                      )}
+                    </>
                   )}
                 </div>
                 <div className="space-y-2 p-6">
