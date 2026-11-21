@@ -1,9 +1,8 @@
-import { assetUrl } from "@/lib/assets";
-import shareImage from "@/assets/click-negocios-midia-compartilhar.jpg.asset.json";
+import { MEDIA } from "@/lib/media";
 import { BRAND, SITE_URL } from "@/lib/site";
 
 /** Absolute URL of the 1200x630 share image (logo) used in social link previews. */
-export const SHARE_IMAGE_URL = assetUrl(shareImage);
+export const SHARE_IMAGE_URL = `${SITE_URL}${MEDIA.shareImage}`;
 
 /** Link-preview tags (URL + logo image) for a page; spread into a leaf route's head().meta. */
 export function shareMeta(path: string) {

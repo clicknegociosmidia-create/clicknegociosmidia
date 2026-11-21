@@ -10,7 +10,7 @@ describe("shareMeta", () => {
     const meta = shareMeta("/");
     const og = meta.find((m) => "property" in m && m.property === "og:image");
     const tw = meta.find((m) => "name" in m && m.name === "twitter:image");
-    expect(SHARE_IMAGE_URL.startsWith("https://clicknegociosmidia.lovable.app/__l5e/assets-v1/")).toBe(true);
+    expect(SHARE_IMAGE_URL.startsWith("https://clicknegociosmidia.lovable.app/media/")).toBe(true);
     expect(og?.content).toBe(SHARE_IMAGE_URL);
     expect(tw?.content).toBe(SHARE_IMAGE_URL);
   });

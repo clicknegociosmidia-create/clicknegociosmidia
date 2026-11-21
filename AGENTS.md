@@ -35,4 +35,4 @@ use the editor.
 - Every client dependency imported by the app is listed in `optimizeDeps.include` in `vite.config.ts`; a mid-session re-optimization leaves the preview with duplicate React and blanks the screen.
 - Theme is light by default; dark sections opt in with the `surface-dark` class in `src/styles.css`, which re-scopes the semantic tokens — never hardcode dark colors per component.
 - Social link-preview tags (og:url, og:image, twitter:image) come from `shareMeta(path)` in `src/lib/seo.ts`, spread into each leaf route head(); never on `__root` — so every page shares one consistent logo preview.
-- Reference Lovable CDN asset pointers through `assetUrl()` in `src/lib/assets.ts`, never `pointer.url` directly — the relative `/__l5e/` path 404s when the site is hosted outside Lovable (e.g. Vercel).
+- Site media (logo, portfolio videos/covers, share image) lives in `public/media/` and is referenced through `MEDIA` in `src/lib/media.ts` — never Lovable CDN pointers, which don't load when the site is hosted outside Lovable (e.g. Vercel).
