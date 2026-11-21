@@ -8,6 +8,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { WA_MESSAGES } from "@/lib/site";
+import { shareMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/sites")({
   head: () => ({
@@ -15,9 +16,10 @@ export const Route = createFileRoute("/sites")({
       { title: "Sites institucionais responsivos — Click Site" },
       { name: "description", content: "Desenvolvimento de sites institucionais responsivos com portfólio, galeria, formulário, WhatsApp e SEO básico. Orçamento personalizado." },
       { property: "og:title", content: "Click Site — Sites institucionais para sua empresa" },
-      { property: "og:description", content: "Apresente sua empresa com profissionalismo e tenha seu espaço próprio na internet." },
+      { property: "og:description", content: "Seu negócio com um site profissional, pronto para celular e com WhatsApp integrado. Solicite seu orçamento personalizado!" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...shareMeta("/sites"),
     ],
   }),
   component: SitesPage,

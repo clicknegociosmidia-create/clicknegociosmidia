@@ -8,6 +8,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { WA_MESSAGES } from "@/lib/site";
+import { shareMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/landing-pages")({
   head: () => ({
@@ -15,9 +16,10 @@ export const Route = createFileRoute("/landing-pages")({
       { title: "Landing pages e páginas de vendas — Click Landing" },
       { name: "description", content: "Landing pages para captura de leads, vendas e campanhas, com botões de conversão, formulários e WhatsApp. Orçamento personalizado." },
       { property: "og:title", content: "Click Landing — Páginas para divulgar e vender" },
-      { property: "og:description", content: "Transforme visitantes em oportunidades com páginas desenvolvidas para divulgar e vender." },
+      { property: "og:description", content: "Landing pages feitas para transformar visitantes em clientes: captura de contatos, vendas e campanhas. Fale com a Click!" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...shareMeta("/landing-pages"),
     ],
   }),
   component: LandingPage,

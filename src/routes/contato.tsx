@@ -4,6 +4,7 @@ import { BriefingForm, CONTACT_FIELDS } from "@/components/site/BriefingForm";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { SERVICES, WA_MESSAGES, WHATSAPP_DISPLAY } from "@/lib/site";
+import { shareMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/contato")({
   head: () => ({
@@ -11,9 +12,10 @@ export const Route = createFileRoute("/contato")({
       { title: "Contato — Click Negócios Mídia" },
       { name: "description", content: `Fale com a Click Negócios Mídia pelo WhatsApp ${WHATSAPP_DISPLAY} ou envie um briefing do seu projeto.` },
       { property: "og:title", content: "Fale com a Click Negócios Mídia" },
-      { property: "og:description", content: "Vídeos, redes sociais, sites, landing pages e aplicativos. Converse com a Click pelo WhatsApp." },
+      { property: "og:description", content: "Conte sua ideia e receba atendimento rápido pelo WhatsApp (11) 92005-0061. Vídeos, sites, landing pages e aplicativos." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...shareMeta("/contato"),
     ],
   }),
   component: ContactPage,

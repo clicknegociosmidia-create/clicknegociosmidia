@@ -34,3 +34,4 @@ use the editor.
 - Briefing forms are config-driven via `BriefingForm` and deliver by opening WhatsApp with a message built in `src/lib/briefing.ts`; no backend stores them.
 - Every client dependency imported by the app is listed in `optimizeDeps.include` in `vite.config.ts`; a mid-session re-optimization leaves the preview with duplicate React and blanks the screen.
 - Theme is light by default; dark sections opt in with the `surface-dark` class in `src/styles.css`, which re-scopes the semantic tokens — never hardcode dark colors per component.
+- Social link-preview tags (og:url, og:image, twitter:image) come from `shareMeta(path)` in `src/lib/seo.ts`, spread into each leaf route head(); never on `__root` — so every page shares one consistent logo preview.

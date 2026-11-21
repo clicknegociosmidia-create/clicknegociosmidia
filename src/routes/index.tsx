@@ -12,6 +12,7 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import { ServicesGrid } from "@/components/site/ServicesGrid";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { WA_MESSAGES } from "@/lib/site";
+import { shareMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -19,9 +20,10 @@ export const Route = createFileRoute("/")({
       { title: "Click Negócios Mídia — Vídeos promocionais, sites e aplicativos" },
       { name: "description", content: "Da divulgação digital à presença online completa: vídeos promocionais, redes sociais, sites, landing pages e aplicativos para o seu negócio." },
       { property: "og:title", content: "Click Negócios Mídia — Sua empresa aparecendo e crescendo na internet" },
-      { property: "og:description", content: "Vídeos promocionais, conteúdo para redes sociais, sites, landing pages e aplicativos para negócios." },
+      { property: "og:description", content: "Vídeos que vendem, redes sociais que engajam e sites que convertem. Coloque seu negócio em destaque — fale com a Click pelo WhatsApp!" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...shareMeta("/"),
     ],
   }),
   component: Index,

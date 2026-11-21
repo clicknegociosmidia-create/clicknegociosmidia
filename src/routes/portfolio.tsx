@@ -7,6 +7,7 @@ import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { cn } from "@/lib/utils";
 import { filterPortfolio, PORTFOLIO_FILTERS, PORTFOLIO_ITEMS, type PortfolioCategory } from "@/lib/portfolio";
 import { WA_MESSAGES } from "@/lib/site";
+import { shareMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
@@ -14,9 +15,10 @@ export const Route = createFileRoute("/portfolio")({
       { title: "Portfólio — Click Negócios Mídia" },
       { name: "description", content: "Projetos da Click Negócios Mídia: vídeos promocionais, Reels e UGC, sites institucionais, landing pages e aplicativos." },
       { property: "og:title", content: "Portfólio da Click Negócios Mídia" },
-      { property: "og:description", content: "Vídeos, Reels, sites, landing pages e aplicativos organizados por categoria." },
+      { property: "og:description", content: "Confira vídeos promocionais, Reels, UGC e projetos digitais criados pela Click Negócios Mídia." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...shareMeta("/portfolio"),
     ],
   }),
   component: PortfolioPage,

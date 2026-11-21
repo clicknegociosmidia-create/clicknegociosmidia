@@ -1,6 +1,7 @@
 export const WHATSAPP_NUMBER = "5511920050061";
 export const WHATSAPP_DISPLAY = "(11) 92005-0061";
 export const BRAND = "Click Negócios Mídia";
+export const SITE_URL = "https://clicknegociosmidia.lovable.app";
 
 export function whatsappLink(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

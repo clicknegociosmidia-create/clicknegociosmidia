@@ -9,6 +9,7 @@ import { ProcessSteps } from "@/components/site/ProcessSteps";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { WA_MESSAGES } from "@/lib/site";
+import { shareMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/videos")({
   head: () => ({
@@ -16,9 +17,10 @@ export const Route = createFileRoute("/videos")({
       { title: "Vídeos promocionais, Reels e UGC — Click Negócios Mídia" },
       { name: "description", content: "Vídeos promocionais, institucionais, Reels, criativos para anúncios, UGC e conteúdo para redes sociais para o seu negócio." },
       { property: "og:title", content: "Vídeos que fazem seu negócio aparecer — Click Negócios Mídia" },
-      { property: "og:description", content: "Click Vídeo, Click Reels, Click Ads, Click UGC e Click Social." },
+      { property: "og:description", content: "Vídeos promocionais, Reels, UGC e criativos para anúncios que fazem seu negócio ser visto. Click Express IA: vídeo de até 15s por R$ 97,00!" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...shareMeta("/videos"),
     ],
   }),
   component: VideosPage,

@@ -9,6 +9,7 @@ import { ProcessSteps } from "@/components/site/ProcessSteps";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { WA_MESSAGES } from "@/lib/site";
+import { shareMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/aplicativos")({
   head: () => ({
@@ -16,9 +17,10 @@ export const Route = createFileRoute("/aplicativos")({
       { title: "Aplicativos e sistemas personalizados — Click App" },
       { name: "description", content: "Aplicativos para empresas, catálogos digitais, agendamento, painéis administrativos e sistemas de gestão personalizados, com análise de requisitos e orçamento sob medida." },
       { property: "og:title", content: "Click App — Soluções digitais sob medida" },
-      { property: "og:description", content: "Leve seu negócio para o próximo nível com soluções digitais desenvolvidas de acordo com suas necessidades." },
+      { property: "og:description", content: "Aplicativos e sistemas sob medida para agendar, vender e organizar seu negócio. Conte sua ideia e receba uma proposta personalizada." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...shareMeta("/aplicativos"),
     ],
   }),
   component: AppsPage,
