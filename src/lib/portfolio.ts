@@ -1,3 +1,4 @@
+import combustivelCertoCapa from "@/assets/combustivel-certo-capa.png.asset.json";
 import modeloUgcPoster from "@/assets/modelo-ugc-poster.jpg.asset.json";
 import modeloUgcVideo from "@/assets/modelo-ugc.mp4.asset.json";
 import modeloPromocionalPoster from "@/assets/modelo-video-promocional-poster.jpg.asset.json";
@@ -32,6 +33,15 @@ export type PortfolioItem = {
  * Never add invented clients or works.
  */
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
+  {
+    id: "combustivel-certo",
+    title: "Combustível Certo",
+    category: "apps",
+    description:
+      "Aplicativo que compara etanol e gasolina e mostra qual compensa mais para o seu veículo, com dicas personalizadas.",
+    image: combustivelCertoCapa.url,
+    link: "https://combustvelcerto.vercel.app/",
+  },
   {
     id: "modelo-video-promocional",
     title: "Vídeo promocional de até 15 segundos",
