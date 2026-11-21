@@ -1,3 +1,4 @@
+import { assetUrl } from "@/lib/assets";
 import combustivelCertoCapa from "@/assets/combustivel-certo-capa.png.asset.json";
 import modeloUgcPoster from "@/assets/modelo-ugc-poster.jpg.asset.json";
 import modeloUgcVideo from "@/assets/modelo-ugc.mp4.asset.json";
@@ -39,7 +40,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     category: "apps",
     description:
       "Aplicativo que compara etanol e gasolina e mostra qual compensa mais para o seu veículo, com dicas personalizadas.",
-    image: combustivelCertoCapa.url,
+    image: assetUrl(combustivelCertoCapa),
     link: "https://combustvelcerto.vercel.app/",
   },
   {
@@ -48,16 +49,16 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     category: "videos",
     description:
       "Exemplo de vídeo vertical para divulgar produto, loja ou serviço nas redes sociais.",
-    image: modeloPromocionalPoster.url,
-    video: modeloPromocionalVideo.url,
+    image: assetUrl(modeloPromocionalPoster),
+    video: assetUrl(modeloPromocionalVideo),
   },
   {
     id: "modelo-ugc",
     title: "Reels no estilo UGC",
     category: "reels-ugc",
     description: "Exemplo de vídeo UGC: produto ou serviço apresentado do jeito que o cliente fala dele.",
-    image: modeloUgcPoster.url,
-    video: modeloUgcVideo.url,
+    image: assetUrl(modeloUgcPoster),
+    video: assetUrl(modeloUgcVideo),
   },
 ];
 
