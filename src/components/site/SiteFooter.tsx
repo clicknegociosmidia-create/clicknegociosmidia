@@ -1,6 +1,13 @@
 import { Link } from "@tanstack/react-router";
-import { NAV_LINKS, SERVICES, WA_MESSAGES, WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
+import { Facebook, Instagram, Mail } from "lucide-react";
+import { NAV_LINKS, SERVICES } from "@/lib/site";
 import { Logo } from "./Logo";
+
+const SOCIAL_LINKS = [
+  { label: "Facebook", href: "https://www.facebook.com/clicknegociosmidia/", Icon: Facebook },
+  { label: "Instagram", href: "https://www.instagram.com/clicknegociosmidia/", Icon: Instagram },
+  { label: "E-mail", href: "mailto:clicknegociosmidia@gmail.com", Icon: Mail },
+];
 
 export function SiteFooter() {
   return (
@@ -11,9 +18,21 @@ export function SiteFooter() {
           <p className="text-sm leading-relaxed text-muted-foreground">
             Produção audiovisual, marketing digital e desenvolvimento de soluções digitais para negócios.
           </p>
-          <a href={whatsappLink(WA_MESSAGES.geral)} target="_blank" rel="noopener noreferrer" className="inline-block font-display text-lg font-bold text-primary hover:underline">
-            WhatsApp {WHATSAPP_DISPLAY}
-          </a>
+          <div className="flex items-center gap-3">
+            {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                title={label}
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform hover:scale-110"
+              >
+                <Icon className="h-5 w-5" />
+              </a>
+            ))}
+          </div>
         </div>
         <div>
           <h3 className="eyebrow mb-4">Serviços</h3>
