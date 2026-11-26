@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { shareMeta, SHARE_IMAGE_URL } from "./seo";
+import { canonicalLink, ORGANIZATION_JSON_LD, shareMeta, SHARE_IMAGE_URL } from "./seo";
+import { sitemapXML } from "./sitemap";
 
 describe("shareMeta", () => {
   it("points og:url at the page itself on the published domain", () => {
@@ -13,5 +14,25 @@ describe("shareMeta", () => {
     expect(SHARE_IMAGE_URL.startsWith("https://clicknegociosmidia.lovable.app/media/")).toBe(true);
     expect(og?.content).toBe(SHARE_IMAGE_URL);
     expect(tw?.content).toBe(SHARE_IMAGE_URL);
+  });
+});
+
+describe("SEO indexing helpers", () => {
+  it("builds self-referencing canonical links on the published domain", () => {
+    expect(canonicalLink("/sites")).toEqual([
+      { rel: "canonical", href: "https://clicknegociosmidia.lovable.app/sites" },
+    ]);
+  });
+
+  it("exposes Organization JSON-LD with official sameAs social profiles", () => {
+    expect(ORGANIZATION_JSON_LD["@type"]).toBe("Organization");
+    expect(ORGANIZATION_JSON_LD.sameAs).toContain("https://www.facebook.com/clicknegociosmidia/");
+    expect(ORGANIZATION_JSON_LD.sameAs).toContain("https://www.instagram.com/clicknegociosmidia/");
+  });
+
+  it("generates valid sitemap XML for public paths", () => {
+    const xml = sitemapXML("https://clicknegociosmidia.lovable.app", [{ path: "/" }, { path: "/videos" }]);
+    expect(xml).toContain("<loc>https://clicknegociosmidia.lovable.app/</loc>");
+    expect(xml).toContain("<loc>https://clicknegociosmidia.lovable.app/videos</loc>");
   });
 });

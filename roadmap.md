@@ -4,3 +4,5 @@
 - [x] Briefings específicos enviados pelo WhatsApp (confirmado)
 - [x] Migrar logo, vídeos, capas e imagem de compartilhamento para arquivos do próprio projeto (public/media)
 - [x] Conferir logo e mídias em todas as páginas do site na Vercel e corrigir caminhos restantes
+- [x] Atualizar logotipo (PNG transparente), favicon e imagem de compartilhamento
+- [x] Executar checklist de indexação (SSR, links sem #, sitemap.xml, robots.txt, canonical, Organization JSON-LD com sameAs, Core Web Vitals)

@@ -8,9 +8,10 @@ import { PageHero } from "@/components/site/PageHero";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { WA_MESSAGES } from "@/lib/site";
-import { shareMeta } from "@/lib/seo";
+import { canonicalLink, shareMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/sites")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Sites institucionais responsivos — Click Site" },
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/sites")({
       { name: "twitter:card", content: "summary_large_image" },
       ...shareMeta("/sites"),
     ],
+    links: canonicalLink("/sites"),
   }),
   component: SitesPage,
 });

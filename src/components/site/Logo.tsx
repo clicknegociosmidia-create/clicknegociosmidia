@@ -8,8 +8,8 @@ export function Logo({ size = "md" }: { size?: "md" | "lg" }) {
       <img
         src={MEDIA.logo}
         alt="Click Negócios Mídia"
-        width={722}
-        height={512}
+        width={800}
+        height={395}
         className={cn("w-auto transition-transform hover:scale-105", size === "md" ? "h-16" : "h-24")}
       />
     </Link>

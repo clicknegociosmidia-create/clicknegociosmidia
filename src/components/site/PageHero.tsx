@@ -12,7 +12,7 @@ type Props = {
 export function PageHero({ eyebrow, title, text, image, imageAlt, actions }: Props) {
   return (
     <section className="surface-dark relative overflow-hidden">
-      <img src={image} alt={imageAlt} className="absolute inset-0 h-full w-full object-cover" width={1536} height={1024} />
+      <img src={image} alt={imageAlt} className="absolute inset-0 h-full w-full object-cover" width={1536} height={1024} fetchPriority="high" decoding="async" />
       <div className="absolute inset-0 bg-hero-overlay" />
       <div className="container-site relative py-24 md:py-32">
         <div className="max-w-2xl animate-rise space-y-6">

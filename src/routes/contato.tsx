@@ -4,9 +4,10 @@ import { BriefingForm, CONTACT_FIELDS } from "@/components/site/BriefingForm";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { SERVICES, WA_MESSAGES, WHATSAPP_DISPLAY } from "@/lib/site";
-import { shareMeta } from "@/lib/seo";
+import { canonicalLink, shareMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/contato")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Contato — Click Negócios Mídia" },
@@ -17,6 +18,7 @@ export const Route = createFileRoute("/contato")({
       { name: "twitter:card", content: "summary_large_image" },
       ...shareMeta("/contato"),
     ],
+    links: canonicalLink("/contato"),
   }),
   component: ContactPage,
 });
@@ -32,7 +34,7 @@ function ContactPage() {
   return (
     <section className="container-site grid gap-12 py-20 md:py-28 lg:grid-cols-[0.85fr_1.15fr]">
       <div className="space-y-8">
-        <SectionHeading eyebrow="Contato" title={<>Vamos conversar sobre <span className="text-gradient-brand">seu negócio.</span></>} subtitle="Chame no WhatsApp ou envie uma mensagem pelo formulário — respondemos por lá." />
+        <SectionHeading as="h1" eyebrow="Contato" title={<>Vamos conversar sobre <span className="text-gradient-brand">seu negócio.</span></>} subtitle="Chame no WhatsApp ou envie uma mensagem pelo formulário — respondemos por lá." />
         <div className="rounded-[1.75rem] border border-border bg-gradient-card p-8">
           <MessageCircle className="size-8 text-whatsapp" />
           <p className="mt-4 text-sm font-semibold text-muted-foreground">WhatsApp comercial</p>
@@ -42,7 +44,7 @@ function ContactPage() {
         <div className="space-y-3">
           <p className="eyebrow">Projetos de sites e aplicativos</p>
           {BRIEFS.map((b) => (
-            <Link key={b.to} to={b.to} hash="briefing" className="group flex items-center justify-between rounded-2xl border border-border px-5 py-4 font-semibold transition-colors hover:border-primary/60 hover:bg-muted">
+            <Link key={b.to} to={b.to} className="group flex items-center justify-between rounded-2xl border border-border px-5 py-4 font-semibold transition-colors hover:border-primary/60 hover:bg-muted">
               <span className="flex items-center gap-3"><b.icon className="size-5 text-primary" /> {b.label}</span>
               <ArrowRight className="size-4 text-muted-foreground transition-transform group-hover:translate-x-1" />
             </Link>

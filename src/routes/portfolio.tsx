@@ -7,9 +7,10 @@ import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { cn } from "@/lib/utils";
 import { filterPortfolio, PORTFOLIO_FILTERS, PORTFOLIO_ITEMS, type PortfolioCategory } from "@/lib/portfolio";
 import { WA_MESSAGES } from "@/lib/site";
-import { shareMeta } from "@/lib/seo";
+import { canonicalLink, shareMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/portfolio")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Portfólio — Click Negócios Mídia" },
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/portfolio")({
       { name: "twitter:card", content: "summary_large_image" },
       ...shareMeta("/portfolio"),
     ],
+    links: canonicalLink("/portfolio"),
   }),
   component: PortfolioPage,
 });
@@ -32,7 +34,7 @@ function PortfolioPage() {
   return (
     <>
       <section className="container-site space-y-10 pt-20 md:pt-28">
-        <SectionHeading eyebrow="Portfólio" title={<>Projetos que fazem <span className="text-gradient-brand">negócios crescerem.</span></>} />
+        <SectionHeading as="h1" eyebrow="Portfólio" title={<>Projetos que fazem <span className="text-gradient-brand">negócios crescerem.</span></>} />
         <div role="tablist" aria-label="Filtrar portfólio" className="flex flex-wrap gap-2">
           {PORTFOLIO_FILTERS.map((f) => (
             <button
@@ -74,7 +76,7 @@ function PortfolioPage() {
                     <video src={item.video} poster={item.image} controls playsInline preload="metadata" className="h-full w-full object-contain" />
                   ) : (
                     <>
-                      {item.image && <img src={item.image} alt={item.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />}
+                      {item.image && <img src={item.image} alt={item.title} width={1280} height={960} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />}
                       {item.video && (
                         <a href={item.video} target="_blank" rel="noopener noreferrer" aria-label={`Assistir ${item.title}`} className="absolute inset-0 grid place-items-center">
                           <span className="grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-glow"><Play className="size-6" /></span>

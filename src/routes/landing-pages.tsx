@@ -8,9 +8,10 @@ import { PageHero } from "@/components/site/PageHero";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { WA_MESSAGES } from "@/lib/site";
-import { shareMeta } from "@/lib/seo";
+import { canonicalLink, shareMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/landing-pages")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Landing pages e páginas de vendas — Click Landing" },
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/landing-pages")({
       { name: "twitter:card", content: "summary_large_image" },
       ...shareMeta("/landing-pages"),
     ],
+    links: canonicalLink("/landing-pages"),
   }),
   component: LandingPage,
 });

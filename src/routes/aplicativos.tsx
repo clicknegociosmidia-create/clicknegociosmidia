@@ -9,9 +9,10 @@ import { ProcessSteps } from "@/components/site/ProcessSteps";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { WA_MESSAGES } from "@/lib/site";
-import { shareMeta } from "@/lib/seo";
+import { canonicalLink, shareMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/aplicativos")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Aplicativos e sistemas personalizados — Click App" },
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/aplicativos")({
       { name: "twitter:card", content: "summary_large_image" },
       ...shareMeta("/aplicativos"),
     ],
+    links: canonicalLink("/aplicativos"),
   }),
   component: AppsPage,
 });

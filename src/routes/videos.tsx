@@ -9,9 +9,10 @@ import { ProcessSteps } from "@/components/site/ProcessSteps";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { WA_MESSAGES } from "@/lib/site";
-import { shareMeta } from "@/lib/seo";
+import { canonicalLink, shareMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/videos")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Vídeos promocionais, Reels e UGC — Click Negócios Mídia" },
@@ -22,6 +23,7 @@ export const Route = createFileRoute("/videos")({
       { name: "twitter:card", content: "summary_large_image" },
       ...shareMeta("/videos"),
     ],
+    links: canonicalLink("/videos"),
   }),
   component: VideosPage,
 });

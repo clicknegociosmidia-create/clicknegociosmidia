@@ -12,9 +12,10 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import { ServicesGrid } from "@/components/site/ServicesGrid";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { WA_MESSAGES } from "@/lib/site";
-import { shareMeta } from "@/lib/seo";
+import { canonicalLink, shareMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Click Negócios Mídia — Vídeos promocionais, sites e aplicativos" },
@@ -25,6 +26,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       ...shareMeta("/"),
     ],
+    links: canonicalLink("/"),
   }),
   component: Index,
 });
@@ -36,7 +38,7 @@ function Index() {
     <>
       {/* Hero */}
       <section className="surface-dark relative overflow-hidden">
-        <img src={heroImg} alt="Câmera filmando um produto em estúdio com notebook exibindo um site" className="absolute inset-0 h-full w-full object-cover" width={1536} height={1024} />
+        <img src={heroImg} alt="Câmera filmando um produto em estúdio com notebook exibindo um site" className="absolute inset-0 h-full w-full object-cover" width={1536} height={1024} fetchPriority="high" decoding="async" />
         <div className="absolute inset-0 bg-hero-overlay" />
         <div className="container-site relative flex min-h-[min(calc(100svh-4.5rem),52rem)] items-center py-24">
           <div className="max-w-3xl animate-rise space-y-7">
