@@ -1,4 +1,6 @@
-import { Send } from "lucide-react";
+import { useLocation } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { CheckCircle2, ExternalLink, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -7,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { buildBriefingMessage, type BriefingEntry } from "@/lib/briefing";
 import { whatsappLink } from "@/lib/site";
+import { submitBriefing } from "@/lib/submissions.functions";
 
 export type BriefingField =
   | { type: "text" | "tel" | "email" | "url"; name: string; label: string; placeholder?: string; required?: boolean; full?: boolean }
@@ -32,11 +35,15 @@ type Props = {
 };
 
 export function BriefingForm({ title, description, fields, submitLabel = "Enviar pelo WhatsApp" }: Props) {
+  const { pathname } = useLocation();
+  const saveBriefing = useServerFn(submitBriefing);
   const [sending, setSending] = useState(false);
+  const [lastWhatsappUrl, setLastWhatsappUrl] = useState<string | null>(null);
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const data = new FormData(form);
     const entries: BriefingEntry[] = fields.map((f) => ({
       label: f.label,
       value:
@@ -44,11 +51,65 @@ export function BriefingForm({ title, description, fields, submitLabel = "Enviar
           ? data.getAll(f.name).map(String)
           : String(data.get(f.name) ?? "").slice(0, 2000),
     }));
+
+    const name = String(data.get("nome") ?? "").trim().slice(0, 200);
+    const company = String(data.get("empresa") ?? "").trim().slice(0, 200);
+    const whatsapp = String(data.get("whatsapp") ?? "").trim().slice(0, 50);
+    const segmentRaw = String(data.get("segmento") ?? "").trim().slice(0, 200);
+
+    if (!name || !company || whatsapp.length < 8) {
+      toast.error("Preencha nome, empresa e um WhatsApp válido.");
+      return;
+    }
+
+    const coreNames = new Set(["nome", "empresa", "whatsapp", "segmento"]);
+    const details: Record<string, string | string[]> = {};
+    for (const f of fields) {
+      if (coreNames.has(f.name)) continue;
+      if (f.type === "checkboxes") {
+        const values = data.getAll(f.name).map((v) => String(v).trim()).filter(Boolean);
+        if (values.length > 0) details[f.label] = values;
+      } else {
+        const val = String(data.get(f.name) ?? "").trim().slice(0, 2000);
+        if (val) details[f.label] = val;
+      }
+    }
+
     const message = buildBriefingMessage(title, entries);
+    const waUrl = whatsappLink(message);
     setSending(true);
-    window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
-    toast.success("Briefing pronto!", { description: "Confirme o envio na conversa do WhatsApp que abrimos." });
-    setTimeout(() => setSending(false), 1500);
+
+    try {
+      const res = await saveBriefing({
+        data: {
+          sourcePage: pathname || "/",
+          formTitle: title,
+          name,
+          company,
+          whatsapp,
+          segment: segmentRaw || null,
+          details,
+          whatsappMessage: message,
+        },
+      });
+
+      if (res.ok) {
+        setLastWhatsappUrl(waUrl);
+        form.reset();
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+        toast.success("Contato salvo!", { description: "Seus dados foram registrados e a conversa do WhatsApp foi preparada." });
+      } else {
+        setLastWhatsappUrl(waUrl);
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+        toast.error(res.error, { description: "Você ainda pode concluir o envio pelo WhatsApp." });
+      }
+    } catch {
+      setLastWhatsappUrl(waUrl);
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+      toast.error("Não foi possível salvar agora.", { description: "Você ainda pode concluir o envio pelo WhatsApp." });
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -107,11 +168,22 @@ export function BriefingForm({ title, description, fields, submitLabel = "Enviar
         })}
       </div>
       <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-muted-foreground">Suas respostas abrem prontas no WhatsApp da Click. É só confirmar o envio.</p>
+        <p className="text-xs text-muted-foreground">Seu contato fica salvo com a Click e suas respostas já abrem prontas no WhatsApp.</p>
         <Button type="submit" variant="hero" size="lg" disabled={sending}>
-          <Send /> {submitLabel}
+          <Send /> {sending ? "Salvando…" : submitLabel}
         </Button>
       </div>
+      {lastWhatsappUrl && (
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary/30 bg-primary/5 px-5 py-4 text-sm">
+          <span className="flex items-center gap-2 font-medium text-foreground">
+            <CheckCircle2 className="size-4 shrink-0 text-primary" />
+            Recebemos seu contato. Caso o WhatsApp não tenha aberto automaticamente:
+          </span>
+          <a href={lastWhatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-primary underline underline-offset-4">
+            Abrir WhatsApp <ExternalLink className="size-3.5" />
+          </a>
+        </div>
+      )}
     </form>
   );
 }
