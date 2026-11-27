@@ -17,7 +17,7 @@ export const Route = createFileRoute("/termos")({
       {
         property: "og:description",
         content:
-          "O que você precisa saber antes de contratar: como funcionam os orçamentos, o que é de propriedade da Click e como falar com a gente.",
+          "Entenda as regras de uso do site, a solicitação de propostas, os direitos sobre os materiais e os canais de atendimento da Click Negócios Mídia.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -33,13 +33,14 @@ function TermsPage() {
     <LegalPage
       title="Termos e Condições"
       updated="27 de novembro de 2026"
-      intro="Estes termos regem o uso do site da Click Negócios Mídia. Ao navegar por aqui, você concorda com as regras abaixo."
+      intro="Estes termos apresentam as regras de uso do site da Click Negócios Mídia e as informações gerais sobre nossos serviços. A navegação ou o envio de um formulário não representa contratação nem autorização para cobrança."
     >
       <LegalSection title="Sobre o site">
         <p>
           Este é o site institucional da {BRAND}, que apresenta os serviços da empresa: produção
           audiovisual, marketing digital e desenvolvimento de sites, landing pages e aplicativos.
-          O conteúdo tem caráter informativo e não substitui um orçamento formal.
+          As informações gerais não substituem a proposta específica de cada projeto, sem
+          prejuízo das condições das ofertas divulgadas e dos direitos previstos em lei.
         </p>
       </LegalSection>
 
@@ -50,20 +51,24 @@ function TermsPage() {
         </p>
         <p>
           A oferta {CLICK_EXPRESS.name} ({CLICK_EXPRESS.price}, vídeo promocional de até{" "}
-          {CLICK_EXPRESS.maxSeconds} segundos) é um preço real divulgado no site, sujeito a
-          disponibilidade e confirmação pela equipe.
+          {CLICK_EXPRESS.maxSeconds} segundos) destina-se à divulgação de produtos ou serviços
+          nas redes sociais. Os detalhes de produção e entrega são alinhados no atendimento,
+          respeitando as condições anunciadas.
         </p>
         <p>
           O site não processa pagamentos. A contratação de qualquer serviço só se concretiza após
-          acordo confirmado com a empresa pelo WhatsApp {WHATSAPP_DISPLAY}.
+          acordo confirmado com a empresa pelo WhatsApp {WHATSAPP_DISPLAY}. Escopo, prazo,
+          pagamento, revisões e condições de cancelamento devem ser definidos na proposta ou
+          no acordo de contratação, observada a legislação aplicável.
         </p>
       </LegalSection>
 
       <LegalSection title="Uso do site">
         <p>
           Use o site apenas para fins lícitos. Não envie conteúdo falso, abusivo ou em massa pelos
-          formulários, e não tente interferir no funcionamento do site ou copiar sua estrutura em
-          larga escala.
+          formulários. Não tente acessar informações de outras pessoas, comprometer a segurança
+          ou prejudicar o funcionamento do site. Ao solicitar atendimento, forneça informações
+          corretas e apenas materiais que você tenha autorização para utilizar.
         </p>
       </LegalSection>
 
@@ -71,30 +76,39 @@ function TermsPage() {
         <p>
           A logomarca, os textos, o layout, os vídeos e as imagens deste site pertencem à{" "}
           {BRAND} ou aos seus respectivos proprietários. A reprodução sem autorização prévia é
-          proibida.
+          proibida, ressalvadas as utilizações permitidas por lei. O envio de um formulário não
+          transfere direitos sobre esses materiais. Os direitos de uso dos materiais produzidos
+          em um projeto serão definidos na contratação.
         </p>
       </LegalSection>
 
       <LegalSection title="Portfólio">
         <p>
-          Os projetos exibidos no portfólio são realizações reais. Eles servem como exemplo do
-          trabalho da empresa e não constituem promessa de resultado específico para outros
-          clientes.
+          O portfólio apresenta projetos e vídeos de demonstração identificados em cada item.
+          Esses exemplos não implicam vínculo com marcas além do indicado nem garantem
+          resultados comerciais, vendas ou desempenho iguais para outros negócios.
         </p>
       </LegalSection>
 
-      <LegalSection title="Limitação de responsabilidade">
+      <LegalSection title="Disponibilidade e links externos">
         <p>
-          O site é fornecido "como está", sem garantia de disponibilidade ininterrupta. Não nos
-          responsabilizamos pelo conteúdo de sites externos alcançados por links (WhatsApp,
-          Facebook, Instagram ou projetos de terceiros).
+          O site pode apresentar interrupções por manutenção ou falhas técnicas. Se um
+          formulário não funcionar, entre em contato pelo WhatsApp ou e-mail. Links para
+          WhatsApp, Facebook, Instagram e projetos externos levam a serviços com regras próprias,
+          cujo conteúdo e disponibilidade não estão sob nosso controle.
+        </p>
+        <p>
+          Estes termos não afastam responsabilidades previstas em lei nem limitam direitos
+          assegurados pelo Código de Defesa do Consumidor, quando aplicável, incluindo o
+          direito de arrependimento nas hipóteses legais.
         </p>
       </LegalSection>
 
       <LegalSection title="Alterações destes termos">
         <p>
-          Podemos atualizar estes termos a qualquer momento. A versão publicada nesta página vale
-          a partir da data de atualização indicada no topo.
+          Podemos atualizar estes termos para refletir mudanças no site. A data no início da
+          página identifica a versão vigente. Alterações não modificam automaticamente os
+          acordos já celebrados nem retiram direitos previstos em lei.
         </p>
       </LegalSection>
 
