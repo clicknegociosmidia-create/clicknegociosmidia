@@ -56,8 +56,18 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-border py-6 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} Click Negócios Mídia. Todos os direitos reservados.
+      <div className="border-t border-border py-6 text-xs text-muted-foreground">
+        <div className="container-site flex flex-col items-center justify-between gap-3 sm:flex-row">
+          <p>© {new Date().getFullYear()} Click Negócios Mídia. Todos os direitos reservados.</p>
+          <nav className="flex items-center gap-5">
+            <Link to="/privacidade" className="hover:text-foreground">
+              Política de Privacidade
+            </Link>
+            <Link to="/termos" className="hover:text-foreground">
+              Termos e Condições
+            </Link>
+          </nav>
+        </div>
       </div>
     </footer>
   );
