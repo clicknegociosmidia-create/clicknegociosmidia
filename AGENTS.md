@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- WhatsApp contact controls share `WhatsAppIcon` so the floating link and CTAs use the recognizable service symbol rather than a generic chat icon.
 - Site content/config (WhatsApp number, services, nav) lives in `src/lib/site.ts`; portfolio entries in `src/lib/portfolio.ts` — edit data there, not in components, so every page stays consistent.
 - Briefing forms are config-driven via `BriefingForm`, persist submissions to `public.contact_submissions` via `submitBriefing` in `src/lib/submissions.functions.ts`, and open WhatsApp with a message built in `src/lib/briefing.ts`.
 - Every client dependency imported by the app is listed in `optimizeDeps.include` in `vite.config.ts`; a mid-session re-optimization leaves the preview with duplicate React and blanks the screen.
