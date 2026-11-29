@@ -10,10 +10,15 @@ export const briefingSubmissionSchema = z.object({
   formTitle: z.string().trim().min(1).max(120),
   name: z.string().trim().min(1, "Informe seu nome.").max(200),
   company: z.string().trim().min(1, "Informe o nome da empresa.").max(200),
-  whatsapp: z.string().trim().min(8, "Informe um WhatsApp válido.").max(50),
+  whatsapp: z.string().trim().max(50).regex(/^[+\d\s().-]+$/, "Informe um WhatsApp válido.").transform((value) => value.replace(/\D/g, "")).refine((value) => value.length >= 10 && value.length <= 15, "Informe um WhatsApp válido."),
   segment: z.string().trim().max(200).nullable(),
   details: z.record(z.string().trim().min(1).max(120), detailValueSchema),
   whatsappMessage: z.string().trim().min(1).max(5000),
 });
 
 export type BriefingSubmissionInput = z.infer<typeof briefingSubmissionSchema>;
+
+export const protectedBriefingSchema = briefingSubmissionSchema.extend({
+  challenge: z.string().uuid(),
+  website: z.string().max(200).refine((value) => value === "", "Não foi possível enviar. Recarregue a página."),
+});

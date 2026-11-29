@@ -1,7 +1,7 @@
 import { useLocation } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, ExternalLink, Send } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,7 +9,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { buildBriefingMessage, type BriefingEntry } from "@/lib/briefing";
 import { whatsappLink } from "@/lib/site";
-import { submitBriefing } from "@/lib/submissions.functions";
+import { prepareBriefing, submitBriefing } from "@/lib/submissions.functions";
+import { protectedBriefingSchema } from "@/lib/submissions";
 
 export type BriefingField =
   | { type: "text" | "tel" | "email" | "url"; name: string; label: string; placeholder?: string; required?: boolean; full?: boolean }
@@ -37,11 +38,22 @@ type Props = {
 export function BriefingForm({ title, description, fields, submitLabel = "Enviar pelo WhatsApp" }: Props) {
   const { pathname } = useLocation();
   const saveBriefing = useServerFn(submitBriefing);
+  const prepare = useServerFn(prepareBriefing);
+  const [challenge, setChallenge] = useState<string | null>(null);
+  const submitting = useRef(false);
+  useEffect(() => {
+    let active = true;
+    void prepare().then((result) => {
+      if (active && result.ok) setChallenge(result.token);
+    }).catch(() => { /* Submission explains unavailable protection without leaking errors. */ });
+    return () => { active = false; };
+  }, [prepare]);
   const [sending, setSending] = useState(false);
   const [lastWhatsappUrl, setLastWhatsappUrl] = useState<string | null>(null);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submitting.current) return;
     const form = e.currentTarget;
     const data = new FormData(form);
     const entries: BriefingEntry[] = fields.map((f) => ({
@@ -76,21 +88,22 @@ export function BriefingForm({ title, description, fields, submitLabel = "Enviar
     }
 
     const message = buildBriefingMessage(title, entries);
+    const payload = protectedBriefingSchema.safeParse({
+      sourcePage: pathname || "/", formTitle: title, name, company, whatsapp,
+      segment: segmentRaw || null, details, whatsappMessage: message,
+      challenge, website: String(data.get("website") ?? ""),
+    });
+    if (!payload.success) {
+      toast.error(challenge ? "Confira os campos e informe um WhatsApp válido." : "Recarregue a página para enviar seu contato com segurança.");
+      return;
+    }
     const waUrl = whatsappLink(message);
+    submitting.current = true;
     setSending(true);
 
     try {
       const res = await saveBriefing({
-        data: {
-          sourcePage: pathname || "/",
-          formTitle: title,
-          name,
-          company,
-          whatsapp,
-          segment: segmentRaw || null,
-          details,
-          whatsappMessage: message,
-        },
+        data: payload.data,
       });
 
       if (res.ok) {
@@ -98,7 +111,10 @@ export function BriefingForm({ title, description, fields, submitLabel = "Enviar
         form.reset();
         window.open(waUrl, "_blank", "noopener,noreferrer");
         toast.success("Contato salvo!", { description: "Seus dados foram registrados e a conversa do WhatsApp foi preparada." });
+        const next = await prepare();
+        setChallenge(next.ok ? next.token : null);
       } else {
+        if (res.blocked) { toast.error(res.error); return; }
         setLastWhatsappUrl(waUrl);
         window.open(waUrl, "_blank", "noopener,noreferrer");
         toast.error(res.error, { description: "Você ainda pode concluir o envio pelo WhatsApp." });
@@ -108,12 +124,16 @@ export function BriefingForm({ title, description, fields, submitLabel = "Enviar
       window.open(waUrl, "_blank", "noopener,noreferrer");
       toast.error("Não foi possível salvar agora.", { description: "Você ainda pode concluir o envio pelo WhatsApp." });
     } finally {
+      submitting.current = false;
       setSending(false);
     }
   }
 
   return (
     <form onSubmit={onSubmit} className="rounded-[1.75rem] border border-border bg-gradient-card p-6 shadow-card md:p-10">
+      <div className="sr-only" aria-hidden="true">
+        <label>Website<input name="website" type="text" tabIndex={-1} autoComplete="off" maxLength={200} /></label>
+      </div>
       <div className="mb-8 space-y-2">
         <h3 className="font-display text-2xl font-extrabold md:text-3xl">{title}</h3>
         {description && <p className="text-muted-foreground">{description}</p>}

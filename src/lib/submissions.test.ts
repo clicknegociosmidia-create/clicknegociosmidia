@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { briefingSubmissionSchema } from "./submissions";
+import { briefingSubmissionSchema, protectedBriefingSchema } from "./submissions";
 
 describe("briefingSubmissionSchema", () => {
   it("accepts a valid submission with details", () => {
@@ -35,4 +35,22 @@ describe("briefingSubmissionSchema", () => {
       }),
     ).toThrow();
   });
+});
+
+const valid = {
+  sourcePage: "/contato", formTitle: "Contato", name: "Ana", company: "Padaria",
+  whatsapp: "(11) 99999-0000", segment: null, details: {}, whatsappMessage: "Contato",
+  challenge: "ab735f78-cf49-49f6-a7e5-a0cfec028fb3", website: "",
+};
+it("rejects a populated honeypot before submission", () => {
+  expect(protectedBriefingSchema.safeParse({ ...valid, website: "https://spam.example" }).success).toBe(false);
+});
+it("requires a server-issued challenge", () => {
+  expect(protectedBriefingSchema.safeParse({ ...valid, challenge: "" }).success).toBe(false);
+});
+it("normalizes the phone so formatting cannot bypass per-phone limits", () => {
+  expect(protectedBriefingSchema.parse(valid).whatsapp).toBe("11999990000");
+});
+it("rejects phone text instead of a number", () => {
+  expect(protectedBriefingSchema.safeParse({ ...valid, whatsapp: "not-a-phone" }).success).toBe(false);
 });

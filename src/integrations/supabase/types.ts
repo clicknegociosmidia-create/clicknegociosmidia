@@ -14,6 +14,21 @@ export type Database = {
   }
   public: {
     Tables: {
+      contact_form_challenges: {
+        Row: {
+          created_at: string
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+        }
+        Relationships: []
+      }
       contact_submissions: {
         Row: {
           company: string
@@ -58,7 +73,11 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      accept_contact_submission: {
+        Args: { p_payload: Json; p_phone: string; p_token: string }
+        Returns: Json
+      }
+      issue_contact_challenge: { Args: never; Returns: Json }
     }
     Enums: {
       [_ in never]: never

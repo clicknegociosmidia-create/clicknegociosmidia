@@ -8,6 +8,20 @@
       "when": 1795715088613,
       "tag": "0000_create_contact_submissions",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795977080200,
+      "tag": "0001_protect_contact_forms",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795977183815,
+      "tag": "0002_restrict_contact_challenge_grants",
+      "breakpoints": true
     }
   ]
 }
