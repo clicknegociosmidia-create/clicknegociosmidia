@@ -1,5 +1,5 @@
 import { MEDIA } from "@/lib/media";
-import { BRAND, SITE_URL } from "@/lib/site";
+import { BRAND, EMAIL, SITE_URL, SOCIAL_PROFILES } from "@/lib/site";
 
 /** Absolute URL of the 1200x630 share image (logo) used in social link previews. */
 export const SHARE_IMAGE_URL = `${SITE_URL}${MEDIA.shareImage}`;
@@ -16,12 +16,9 @@ export const ORGANIZATION_JSON_LD = {
   name: BRAND,
   url: SITE_URL,
   logo: `${SITE_URL}${MEDIA.logo}`,
-  email: "clicknegociosmidia@gmail.com",
+  email: EMAIL,
   telephone: "+55-11-92005-0061",
-  sameAs: [
-    "https://www.facebook.com/clicknegociosmidia/",
-    "https://www.instagram.com/clicknegociosmidia/",
-  ],
+  sameAs: SOCIAL_PROFILES.map((p) => p.href),
 } as const;
 
 /** Link-preview tags (URL + logo image) for a page; spread into a leaf route's head().meta. */

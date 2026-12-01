@@ -151,7 +151,7 @@ function PrivacyPage() {
 
       <LegalSection title="Redes sociais e links externos">
         <p>
-          O site contém links para Facebook, Instagram, WhatsApp e e-mail. Ao clicar nesses links,
+          O site contém links para Facebook, Instagram, YouTube, TikTok, WhatsApp e e-mail. Ao clicar nesses links,
           você passa a interagir diretamente com esses serviços, e seus dados são tratados conforme
           as políticas de privacidade de cada um.
         </p>

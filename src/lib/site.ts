@@ -48,6 +48,18 @@ export const SERVICES: Service[] = [
   { key: "app", name: "Click App", short: "Aplicativos e soluções digitais personalizados.", group: "digital", to: "/aplicativos" },
 ];
 
+export const EMAIL = "clicknegociosmidia@gmail.com";
+
+/** Redes sociais oficiais — fonte única para rodapé, SEO e futuras páginas. */
+export type SocialKey = "facebook" | "instagram" | "youtube" | "tiktok";
+
+export const SOCIAL_PROFILES: { key: SocialKey; label: string; href: string }[] = [
+  { key: "facebook", label: "Facebook", href: "https://www.facebook.com/clicknegociosmidia/" },
+  { key: "instagram", label: "Instagram", href: "https://www.instagram.com/clicknegociosmidia/" },
+  { key: "youtube", label: "YouTube", href: "https://www.youtube.com/@clicknegociosmidia-oficial" },
+  { key: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@clicknegociosmidia" },
+];
+
 export const NAV_LINKS = [
   { to: "/videos", label: "Vídeos" },
   { to: "/sites", label: "Sites" },

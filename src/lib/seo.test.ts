@@ -26,8 +26,14 @@ describe("SEO indexing helpers", () => {
 
   it("exposes Organization JSON-LD with official sameAs social profiles", () => {
     expect(ORGANIZATION_JSON_LD["@type"]).toBe("Organization");
-    expect(ORGANIZATION_JSON_LD.sameAs).toContain("https://www.facebook.com/clicknegociosmidia/");
-    expect(ORGANIZATION_JSON_LD.sameAs).toContain("https://www.instagram.com/clicknegociosmidia/");
+    for (const href of [
+      "https://www.facebook.com/clicknegociosmidia/",
+      "https://www.instagram.com/clicknegociosmidia/",
+      "https://www.youtube.com/@clicknegociosmidia-oficial",
+      "https://www.tiktok.com/@clicknegociosmidia",
+    ]) {
+      expect(ORGANIZATION_JSON_LD.sameAs).toContain(href);
+    }
   });
 
   it("generates valid sitemap XML for public paths", () => {

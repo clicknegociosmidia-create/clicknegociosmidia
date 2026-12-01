@@ -94,7 +94,7 @@ function TermsPage() {
         <p>
           O site pode apresentar interrupções por manutenção ou falhas técnicas. Se um
           formulário não funcionar, entre em contato pelo WhatsApp ou e-mail. Links para
-          WhatsApp, Facebook, Instagram e projetos externos levam a serviços com regras próprias,
+          WhatsApp, Facebook, Instagram, YouTube, TikTok e projetos externos levam a serviços com regras próprias,
           cujo conteúdo e disponibilidade não estão sob nosso controle.
         </p>
         <p>
