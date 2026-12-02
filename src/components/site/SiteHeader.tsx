@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { NAV_LINKS, WA_MESSAGES } from "@/lib/site";
 import { Logo } from "./Logo";
+import { SocialLinks } from "./SocialLinks";
 import { WhatsAppButton } from "./WhatsAppButton";
 
 export function SiteHeader() {
@@ -26,9 +27,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="hidden lg:block">
-          <WhatsAppButton message={WA_MESSAGES.geral} size="default" className="rounded-full">
-            Fale com a Click
-          </WhatsAppButton>
+          <SocialLinks size="sm" email={false} />
         </div>
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>

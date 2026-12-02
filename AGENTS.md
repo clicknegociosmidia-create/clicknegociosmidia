@@ -38,3 +38,4 @@ use the editor.
 - Theme is light by default; dark sections opt in with the `surface-dark` class in `src/styles.css`, which re-scopes the semantic tokens — never hardcode dark colors per component.
 - Social link-preview tags (og:url, og:image, twitter:image) come from `shareMeta(path)` in `src/lib/seo.ts`, spread into each leaf route head(); never on `__root` — so every page shares one consistent logo preview.
 - Site media (logo, portfolio videos/covers, share image) lives in `public/media/` and is referenced through `MEDIA` in `src/lib/media.ts` — never Lovable CDN pointers, which don't load when the site is hosted outside Lovable (e.g. Vercel).
+- Social profile bubbles in the header and the footer both render through `SocialLinks` in `src/components/site/SocialLinks.tsx`, fed by `SOCIAL_PROFILES` in `src/lib/site.ts` — never re-declare the icon map inside a component.
