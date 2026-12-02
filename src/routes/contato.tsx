@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { AppWindow, ArrowRight, Clapperboard, Globe, MessageCircle, PanelsTopLeft } from "lucide-react";
+import { AppWindow, ArrowRight, Clapperboard, Globe, Mail, PanelsTopLeft } from "lucide-react";
 import { BriefingForm, CONTACT_FIELDS } from "@/components/site/BriefingForm";
+import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { WhatsAppButton } from "@/components/site/WhatsAppButton";
-import { SERVICES, WA_MESSAGES, WHATSAPP_DISPLAY } from "@/lib/site";
+import { EMAIL, SERVICES, WHATSAPP_DISPLAY } from "@/lib/site";
 import { canonicalLink, shareMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/contato")({
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/contato")({
   head: () => ({
     meta: [
       { title: "Contato — Click Negócios Mídia" },
-      { name: "description", content: `Fale com a Click Negócios Mídia pelo WhatsApp ${WHATSAPP_DISPLAY} ou envie um briefing do seu projeto.` },
+      { name: "description", content: `Fale com a Click Negócios Mídia pelo WhatsApp ${WHATSAPP_DISPLAY} ou pelo e-mail ${EMAIL}, ou envie um resumo do seu projeto.` },
       { property: "og:title", content: "Fale com a Click Negócios Mídia" },
       { property: "og:description", content: "Conte sua ideia e receba atendimento rápido pelo WhatsApp (11) 92005-0061. Vídeos, sites, landing pages e aplicativos." },
       { property: "og:type", content: "website" },
@@ -24,10 +24,10 @@ export const Route = createFileRoute("/contato")({
 });
 
 const BRIEFS = [
-  { icon: Clapperboard, label: "Briefing de vídeo", to: "/videos" as const },
-  { icon: Globe, label: "Briefing de site", to: "/sites" as const },
-  { icon: PanelsTopLeft, label: "Briefing de landing page", to: "/landing-pages" as const },
-  { icon: AppWindow, label: "Briefing de aplicativo", to: "/aplicativos" as const },
+  { icon: Clapperboard, label: "Resumo de vídeo", to: "/videos" as const },
+  { icon: Globe, label: "Resumo de site", to: "/sites" as const },
+  { icon: PanelsTopLeft, label: "Resumo de landing page", to: "/landing-pages" as const },
+  { icon: AppWindow, label: "Resumo de aplicativo", to: "/aplicativos" as const },
 ];
 
 function ContactPage() {
@@ -36,10 +36,15 @@ function ContactPage() {
       <div className="space-y-8">
         <SectionHeading as="h1" eyebrow="Contato" title={<>Vamos conversar sobre <span className="text-gradient-brand">seu negócio.</span></>} subtitle="Chame no WhatsApp ou envie uma mensagem pelo formulário — respondemos por lá." />
         <div className="rounded-[1.75rem] border border-border bg-gradient-card p-8">
-          <MessageCircle className="size-8 text-whatsapp" />
-          <p className="mt-4 text-sm font-semibold text-muted-foreground">WhatsApp comercial</p>
-          <p className="font-display text-3xl font-extrabold">{WHATSAPP_DISPLAY}</p>
-          <WhatsAppButton message={WA_MESSAGES.geral} variant="whatsapp" className="mt-6">Abrir conversa</WhatsAppButton>
+          <Mail className="size-8 text-primary" />
+          <p className="mt-4 text-sm font-semibold text-muted-foreground">E-mail comercial</p>
+          <p className="font-display text-2xl font-extrabold break-all">{EMAIL}</p>
+          <Button asChild variant="hero" size="lg" className="mt-6">
+            <a href={`mailto:${EMAIL}`}>
+              <Mail />
+              Enviar e-mail
+            </a>
+          </Button>
         </div>
         <div className="space-y-3">
           <p className="eyebrow">Projetos de sites e aplicativos</p>
