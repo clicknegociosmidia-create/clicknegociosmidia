@@ -1,6 +1,3 @@
-import { WA_MESSAGES } from "@/lib/site";
-import { WhatsAppButton } from "./WhatsAppButton";
-
 export function FinalCTA() {
   return (
     <section className="container-site py-20 md:py-28">
@@ -14,9 +11,6 @@ export function FinalCTA() {
             Seja por meio de um vídeo promocional, um site profissional, uma página de vendas ou um aplicativo, a
             Click Negócios Mídia tem soluções para transformar suas ideias em projetos digitais.
           </p>
-          <WhatsAppButton message={WA_MESSAGES.geral} variant="paper" size="xl">
-            Converse com a Click
-          </WhatsAppButton>
         </div>
       </div>
     </section>
