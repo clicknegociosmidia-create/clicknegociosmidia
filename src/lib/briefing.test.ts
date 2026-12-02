@@ -48,7 +48,7 @@ describe("Portfólio", () => {
   });
 });
 
-describe("Oferta Click Express IA", () => {
+describe("Oferta Click Vídeo Express", () => {
   it("custa R$ 97,00 e o vídeo tem até 15 segundos", async () => {
     const { CLICK_EXPRESS, clickExpressMessage } = await import("./site");
     expect(CLICK_EXPRESS.price).toBe("R$ 97,00");

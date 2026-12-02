@@ -71,7 +71,7 @@ export const NAV_LINKS = [
 
 /** Oferta real informada pelo cliente — não alterar preço sem confirmação. */
 export const CLICK_EXPRESS = {
-  name: "Click Express IA",
+  name: "Click Vídeo Express",
   price: "R$ 97,00",
   maxSeconds: 15,
   description: "Criamos um vídeo promocional de até 15 segundos para divulgar seu produto ou serviço nas redes sociais.",

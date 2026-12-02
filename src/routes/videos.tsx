@@ -18,7 +18,7 @@ export const Route = createFileRoute("/videos")({
       { title: "Vídeos promocionais, Reels e UGC — Click Negócios Mídia" },
       { name: "description", content: "Vídeos promocionais, institucionais, Reels, criativos para anúncios, UGC e conteúdo para redes sociais para o seu negócio." },
       { property: "og:title", content: "Vídeos que fazem seu negócio aparecer — Click Negócios Mídia" },
-      { property: "og:description", content: "Vídeos promocionais, Reels, UGC e criativos para anúncios que fazem seu negócio ser visto. Click Express IA: vídeo de até 15s por R$ 97,00!" },
+      { property: "og:description", content: "Vídeos promocionais, Reels, UGC e criativos para anúncios que fazem seu negócio ser visto. Click Vídeo Express: vídeo de até 15s por R$ 97,00!" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       ...shareMeta("/videos"),
