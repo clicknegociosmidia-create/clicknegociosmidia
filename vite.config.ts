@@ -20,9 +20,11 @@ export default defineConfig({
     // which leaves the open preview with two React copies ("reading 'useState'" of null).
     optimizeDeps: {
       include: [
+        "@lovable.dev/cloud-auth-js",
         "@radix-ui/react-dialog",
         "@radix-ui/react-label",
         "@radix-ui/react-slot",
+        "@supabase/supabase-js",
         "class-variance-authority",
         "clsx",
         "lucide-react",

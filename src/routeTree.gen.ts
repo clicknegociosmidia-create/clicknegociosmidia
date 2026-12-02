@@ -11,10 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AplicativosRouteImport } from './routes/aplicativos'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as LandingPagesRouteImport } from './routes/landing-pages'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SitesRouteImport } from './routes/sites'
 import { Route as TermosRouteImport } from './routes/termos'
@@ -28,6 +30,11 @@ const IndexRoute = IndexRouteImport.update({
 const AplicativosRoute = AplicativosRouteImport.update({
   id: '/aplicativos',
   path: '/aplicativos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContatoRoute = ContatoRouteImport.update({
@@ -48,6 +55,11 @@ const PortfolioRoute = PortfolioRouteImport.update({
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
   id: '/privacidade',
   path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -74,10 +86,12 @@ const VideosRoute = VideosRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aplicativos': typeof AplicativosRoute
+  '/auth': typeof AuthRoute
   '/contato': typeof ContatoRoute
   '/landing-pages': typeof LandingPagesRoute
   '/portfolio': typeof PortfolioRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sites': typeof SitesRoute
   '/termos': typeof TermosRoute
@@ -86,10 +100,12 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aplicativos': typeof AplicativosRoute
+  '/auth': typeof AuthRoute
   '/contato': typeof ContatoRoute
   '/landing-pages': typeof LandingPagesRoute
   '/portfolio': typeof PortfolioRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sites': typeof SitesRoute
   '/termos': typeof TermosRoute
@@ -99,10 +115,12 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/aplicativos': typeof AplicativosRoute
+  '/auth': typeof AuthRoute
   '/contato': typeof ContatoRoute
   '/landing-pages': typeof LandingPagesRoute
   '/portfolio': typeof PortfolioRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sites': typeof SitesRoute
   '/termos': typeof TermosRoute
@@ -113,10 +131,12 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/aplicativos'
+    | '/auth'
     | '/contato'
     | '/landing-pages'
     | '/portfolio'
     | '/privacidade'
+    | '/reset-password'
     | '/sitemap.xml'
     | '/sites'
     | '/termos'
@@ -125,10 +145,12 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/aplicativos'
+    | '/auth'
     | '/contato'
     | '/landing-pages'
     | '/portfolio'
     | '/privacidade'
+    | '/reset-password'
     | '/sitemap.xml'
     | '/sites'
     | '/termos'
@@ -137,10 +159,12 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/aplicativos'
+    | '/auth'
     | '/contato'
     | '/landing-pages'
     | '/portfolio'
     | '/privacidade'
+    | '/reset-password'
     | '/sitemap.xml'
     | '/sites'
     | '/termos'
@@ -150,10 +174,12 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AplicativosRoute: typeof AplicativosRoute
+  AuthRoute: typeof AuthRoute
   ContatoRoute: typeof ContatoRoute
   LandingPagesRoute: typeof LandingPagesRoute
   PortfolioRoute: typeof PortfolioRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SitesRoute: typeof SitesRoute
   TermosRoute: typeof TermosRoute
@@ -174,6 +200,13 @@ declare module '@tanstack/react-router' {
       path: '/aplicativos'
       fullPath: '/aplicativos'
       preLoaderRoute: typeof AplicativosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contato': {
@@ -202,6 +235,13 @@ declare module '@tanstack/react-router' {
       path: '/privacidade'
       fullPath: '/privacidade'
       preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -238,10 +278,12 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AplicativosRoute: AplicativosRoute,
+  AuthRoute: AuthRoute,
   ContatoRoute: ContatoRoute,
   LandingPagesRoute: LandingPagesRoute,
   PortfolioRoute: PortfolioRoute,
   PrivacidadeRoute: PrivacidadeRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SitesRoute: SitesRoute,
   TermosRoute: TermosRoute,
