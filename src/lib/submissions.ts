@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+export const PRIVACY_POLICY_VERSION = "2026-11-27";
+
 const detailValueSchema = z.union([
   z.string().trim().max(2000),
   z.array(z.string().trim().max(200)).max(30),
@@ -14,6 +16,8 @@ export const briefingSubmissionSchema = z.object({
   segment: z.string().trim().max(200).nullable(),
   details: z.record(z.string().trim().min(1).max(120), detailValueSchema),
   whatsappMessage: z.string().trim().min(1).max(5000),
+  privacyAccepted: z.boolean().refine((value) => value === true, "Aceite a Política de Privacidade para enviar."),
+  privacyPolicyVersion: z.string().trim().min(1).max(40),
 });
 
 export type BriefingSubmissionInput = z.infer<typeof briefingSubmissionSchema>;

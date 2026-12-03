@@ -19,6 +19,7 @@ export type Database = {
           created_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -33,22 +34,29 @@ export type Database = {
         Row: {
           company: string
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           form_title: string
           id: string
           name: string
+          privacy_accepted: boolean
+          privacy_accepted_at: string | null
+          privacy_policy_version: string | null
           segment: string | null
           source_page: string
           whatsapp: string
           whatsapp_message: string
         }
+        ComputedFields: never
         Insert: {
           company: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           form_title: string
           id?: string
           name: string
+          privacy_accepted?: boolean
+          privacy_accepted_at?: string | null
+          privacy_policy_version?: string | null
           segment?: string | null
           source_page: string
           whatsapp: string
@@ -57,10 +65,13 @@ export type Database = {
         Update: {
           company?: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           form_title?: string
           id?: string
           name?: string
+          privacy_accepted?: boolean
+          privacy_accepted_at?: string | null
+          privacy_policy_version?: string | null
           segment?: string | null
           source_page?: string
           whatsapp?: string
@@ -77,7 +88,10 @@ export type Database = {
         Args: { p_payload: Json; p_phone: string; p_token: string }
         Returns: Json
       }
-      issue_contact_challenge: { Args: never; Returns: Json }
+      issue_contact_challenge: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never

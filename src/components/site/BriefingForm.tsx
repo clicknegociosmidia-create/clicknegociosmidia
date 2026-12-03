@@ -1,4 +1,4 @@
-import { useLocation } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, ExternalLink, Send } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { buildBriefingMessage, type BriefingEntry } from "@/lib/briefing";
 import { whatsappLink } from "@/lib/site";
 import { prepareBriefing, submitBriefing } from "@/lib/submissions.functions";
-import { protectedBriefingSchema } from "@/lib/submissions";
+import { PRIVACY_POLICY_VERSION, protectedBriefingSchema } from "@/lib/submissions";
 
 export type BriefingField =
   | { type: "text" | "tel" | "email" | "url"; name: string; label: string; placeholder?: string; required?: boolean; full?: boolean }
@@ -73,6 +73,10 @@ export function BriefingForm({ title, description, fields, submitLabel = "Enviar
       toast.error("Preencha nome, empresa e um WhatsApp válido.");
       return;
     }
+    if (data.get("privacidade") !== "on") {
+      toast.error("Marque a caixa de aceite da Política de Privacidade para enviar.");
+      return;
+    }
 
     const coreNames = new Set(["nome", "empresa", "whatsapp", "segmento"]);
     const details: Record<string, string | string[]> = {};
@@ -91,6 +95,7 @@ export function BriefingForm({ title, description, fields, submitLabel = "Enviar
     const payload = protectedBriefingSchema.safeParse({
       sourcePage: pathname || "/", formTitle: title, name, company, whatsapp,
       segment: segmentRaw || null, details, whatsappMessage: message,
+      privacyAccepted: true, privacyPolicyVersion: PRIVACY_POLICY_VERSION,
       challenge, website: String(data.get("website") ?? ""),
     });
     if (!payload.success) {
@@ -187,7 +192,25 @@ export function BriefingForm({ title, description, fields, submitLabel = "Enviar
           );
         })}
       </div>
-      <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-6">
+        <label htmlFor={`${title}-privacidade`.replace(/\s+/g, "-").toLowerCase()} className="flex cursor-pointer items-start gap-3 text-sm text-muted-foreground">
+          <input
+            id={`${title}-privacidade`.replace(/\s+/g, "-").toLowerCase()}
+            name="privacidade"
+            type="checkbox"
+            required
+            className="mt-0.5 size-4 shrink-0 rounded border-input accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          />
+          <span>
+            Li e concordo com a{" "}
+            <Link to="/privacidade" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-4 hover:text-primary/80">
+              Política de Privacidade
+            </Link>{" "}
+            para o envio e atendimento do meu contato.<span className="text-primary"> *</span>
+          </span>
+        </label>
+      </div>
+      <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-muted-foreground">Seu contato fica salvo com a Click e suas respostas já abrem prontas no WhatsApp.</p>
         <Button type="submit" variant="hero" size="lg" disabled={sending}>
           <Send /> {sending ? "Salvando…" : submitLabel}

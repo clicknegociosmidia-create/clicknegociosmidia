@@ -1,6 +1,6 @@
 BEGIN;
 DO $$
-DECLARE token uuid; response jsonb; payload jsonb := '{"sourcePage":"/contato","formTitle":"Contato","name":"Security test","company":"Test","segment":null,"details":{},"whatsappMessage":"Test"}';
+DECLARE token uuid; response jsonb; payload jsonb := '{"sourcePage":"/contato","formTitle":"Contato","name":"Security test","company":"Test","segment":null,"details":{},"whatsappMessage":"Test","privacyAccepted":true,"privacyPolicyVersion":"2026-11-27"}';
 BEGIN
   -- Isolate fixtures inside a transaction that is always rolled back.
   DELETE FROM public.contact_submissions WHERE whatsapp = '11900001234';
