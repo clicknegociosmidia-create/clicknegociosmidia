@@ -4,7 +4,6 @@ import heroImg from "@/assets/hero-studio.jpg";
 import reelsImg from "@/assets/reels-filming.jpg";
 import { Button } from "@/components/ui/button";
 import { CheckList } from "@/components/site/CheckList";
-import { ClickExpressOffer } from "@/components/site/ClickExpressOffer";
 import { DigitalSolutions } from "@/components/site/DigitalSolutions";
 import { FinalCTA } from "@/components/site/FinalCTA";
 import { IntegratedSolutions } from "@/components/site/IntegratedSolutions";
@@ -69,8 +68,6 @@ function Index() {
           ))}
         </div>
       </div>
-
-      <ClickExpressOffer />
 
       {/* Divisions */}
       <section className="container-site space-y-12 py-20 md:py-28">

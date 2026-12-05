@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage, LegalSection } from "@/components/site/LegalPage";
-import { BRAND, CLICK_EXPRESS, WHATSAPP_DISPLAY } from "@/lib/site";
+import { BRAND, WHATSAPP_DISPLAY } from "@/lib/site";
 import { canonicalLink, shareMeta } from "@/lib/seo";
 
 export const Route = createFileRoute("/termos")({
@@ -48,12 +48,6 @@ function TermsPage() {
         <p>
           Os preços de sites, landing pages e aplicativos são definidos projeto a projeto, após
           análise técnica e alinhamento das necessidades do cliente.
-        </p>
-        <p>
-          A oferta {CLICK_EXPRESS.name} ({CLICK_EXPRESS.price}, vídeo promocional de até{" "}
-          {CLICK_EXPRESS.maxSeconds} segundos) destina-se à divulgação de produtos ou serviços
-          nas redes sociais. Os detalhes de produção e entrega são alinhados no atendimento,
-          respeitando as condições anunciadas.
         </p>
         <p>
           O site não processa pagamentos. A contratação de qualquer serviço só se concretiza após

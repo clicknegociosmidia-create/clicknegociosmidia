@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Clapperboard, Megaphone, Smartphone, Sparkles, Users } from "lucide-react";
 import reelsImg from "@/assets/reels-filming.jpg";
 import { BriefingForm, CONTACT_FIELDS } from "@/components/site/BriefingForm";
-import { ClickExpressOffer } from "@/components/site/ClickExpressOffer";
 import { FinalCTA } from "@/components/site/FinalCTA";
 import { PageHero } from "@/components/site/PageHero";
 import { ProcessSteps } from "@/components/site/ProcessSteps";
@@ -18,7 +17,7 @@ export const Route = createFileRoute("/videos")({
       { title: "Vídeos promocionais, Reels e UGC — Click Negócios Mídia" },
       { name: "description", content: "Vídeos promocionais, institucionais, Reels, criativos para anúncios, UGC e conteúdo para redes sociais para o seu negócio." },
       { property: "og:title", content: "Vídeos que fazem seu negócio aparecer — Click Negócios Mídia" },
-      { property: "og:description", content: "Vídeos promocionais, Reels, UGC e criativos para anúncios que fazem seu negócio ser visto. Click Vídeo Express: vídeo de até 15s por R$ 97,00!" },
+      { property: "og:description", content: "Vídeos promocionais, Reels, UGC e criativos para anúncios que fazem seu negócio ser visto." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       ...shareMeta("/videos"),
@@ -46,8 +45,6 @@ function VideosPage() {
         imageAlt="Celular gravando vídeo vertical de uma vitrine"
         actions={<WhatsAppButton message={WA_MESSAGES.video} size="xl">Pedir orçamento de vídeo</WhatsAppButton>}
       />
-
-      <ClickExpressOffer />
 
       <section className="container-site space-y-12 pb-20 md:pb-28">
         <SectionHeading eyebrow="Serviços de vídeo e conteúdo" title="Escolha por onde começar." />

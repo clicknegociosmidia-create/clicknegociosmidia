@@ -47,13 +47,3 @@ describe("Portfólio", () => {
     expect(filterPortfolio(items, "todos")).toHaveLength(2);
   });
 });
-
-describe("Oferta Click Vídeo Express", () => {
-  it("custa R$ 97,00 e o vídeo tem até 15 segundos", async () => {
-    const { CLICK_EXPRESS, clickExpressMessage } = await import("./site");
-    expect(CLICK_EXPRESS.price).toBe("R$ 97,00");
-    expect(CLICK_EXPRESS.maxSeconds).toBe(15);
-    expect(clickExpressMessage("Imóvel")).toContain("R$ 97,00");
-    expect(clickExpressMessage("Imóvel")).toContain("Quero divulgar: Imóvel.");
-  });
-});

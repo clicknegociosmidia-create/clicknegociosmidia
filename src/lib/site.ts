@@ -68,17 +68,3 @@ export const NAV_LINKS = [
   { to: "/portfolio", label: "Portfólio" },
   { to: "/contato", label: "Contato" },
 ] as const;
-
-/** Oferta real informada pelo cliente — não alterar preço sem confirmação. */
-export const CLICK_EXPRESS = {
-  name: "Click Vídeo Express",
-  price: "R$ 97,00",
-  maxSeconds: 15,
-  description: "Criamos um vídeo promocional de até 15 segundos para divulgar seu produto ou serviço nas redes sociais.",
-  categories: ["Produto", "Loja ou comércio", "Imóvel", "Serviço profissional", "Outro negócio"],
-} as const;
-
-export function clickExpressMessage(category?: string): string {
-  const base = `Olá, Click! Quero o ${CLICK_EXPRESS.name} por ${CLICK_EXPRESS.price} — vídeo promocional de até ${CLICK_EXPRESS.maxSeconds} segundos.`;
-  return category ? `${base} Quero divulgar: ${category}.` : base;
-}
