@@ -11,7 +11,7 @@ export const Route = createFileRoute("/termos")({
       {
         name: "description",
         content:
-          "Regras de uso do site da Click Negócios Mídia: orçamentos, oferta Click Vídeo Express, propriedade intelectual, responsabilidade e contato.",
+          "Regras de uso do site da Click Negócios Mídia: orçamentos, propriedade intelectual, responsabilidade e contato.",
       },
       { property: "og:title", content: "Termos e Condições — Click Negócios Mídia" },
       {

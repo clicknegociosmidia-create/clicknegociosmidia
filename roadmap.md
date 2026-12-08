@@ -1,6 +1,8 @@
 # Roadmap
-- [ ] Proteger formulários contra robôs e envios repetidos; testar bloqueios e envio real.
-- [ ] Traduzir mensagens de erro para português.
+- [x] Proteger formulários contra robôs e envios repetidos; testar bloqueios e envio real.
+- [x] Traduzir mensagens de erro para português.
+- [x] Aceite obrigatório da Política de Privacidade nos formulários, com versão e data registradas.
+- [x] Retirar do site a oferta "Click Vídeo Express por R$ 97,00" (início, vídeos e Termos).
 - [x] Site Click Negócios Mídia: páginas /, /videos, /sites, /landing-pages, /aplicativos, /portfolio, /contato
 - [x] Usar WhatsApp (11) 92005-0061 nos botões
 - [x] Briefings específicos enviados pelo WhatsApp (confirmado)
